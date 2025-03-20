@@ -7,12 +7,15 @@ from selenium.webdriver.support import expected_conditions as EC
 from Base.BasePage import BasePage
 
 
+
 class AuctionPageLocators(BasePage):
 
-    PlaceBid = (By.CSS_SELECTOR, "#target")
+#    PlaceBid = (By.XPATH, "/html/body/div[3]/main/div[2]/div/div[3]/div[4]/div/div/div[2]/div[2]/form/div/button/span")
     EnterBid = (By.XPATH, "#bidding_amount")
-    AutoBid = (By.CSS_SELECTOR, "#auto_bid_allowed")
+    AutoBid = (By.XPATH, "/html/body/div[3]/main/div[2]/div/div[3]/div[4]/div/div/div[2]/div[2]/form/div/div/input")
     BuyNow = (By.CSS_SELECTOR, "# product-buynow-button")
+    Confirm = (By.XPATH, "/html/body/div[5]/aside[1]/div[2]/footer/button[1]")
+    PlaceBid = (By.XPATH, "/html/body/div[3]/main/div[2]/div/div[3]/div[4]/div/div/div[2]/div[2]/form/div/button/span")
 
 
     def __init__(self, driver, url):
@@ -21,6 +24,8 @@ class AuctionPageLocators(BasePage):
         self.CurrentBid = (By.XPATH, "/html/body/div[3]/main/div[2]/div/div[3]/div[4]/div/div/div[2]/div[2]/div/div[2]/span")
         self.NextMinimumBid = (By.XPATH, "/html/body/div[3]/main/div[2]/div/div[3]/div[4]/div/div/div[2]/div[2]/div/div[3]/span")
         self.SuccessBidMsg = (By.CSS_SELECTOR, "#maincontent > div.page.messages")
+#        self.PlaceBid = (By.XPATH, "/html/body/div[3]/main/div[2]/div/div[3]/div[4]/div/div/div[2]/div[2]/form/div/button/span")
+
 
 
     def get_table_cell_text(driver, row_num, col_num):
