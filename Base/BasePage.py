@@ -20,21 +20,33 @@ class BasePage:
 #                WebDriverWait(self.driver, 10).until(EC.presence_of_element_located(locator)).click()
 
         def do_click(self, locator, timeout=10):                                         #на кожному блоці важливі відступи try - except , бо я кщо на одному рівні то прицює незалежно одни від одного
+#           for locator in locators:
             try:
                 WebDriverWait(self.driver, timeout).until(EC.element_to_be_clickable(locator)).click()
+                print(f"✅ Успішно клікнули по локатору: {locator} (element_to_be_clickable)")
+                time.sleep(2)
+                return
             except TimeoutException:
                 print(f"⏳ Час очікування вичерпано для клікабельності елемента {locator}. Пробуємо другий метод.")
 
+
                 try:
                     WebDriverWait(self.driver, timeout).until(EC.visibility_of_element_located(locator)).click()
+                    print(f"✅ Успішно клікнули по локатору: {locator} (visibility_of_element_located)")
+                    time.sleep(2)
+                    return
                 except TimeoutException:
                     print(f"⏳ Час очікування вичерпано для видимості елемента {locator}.  Пробуємо третій метод.")
 
+
                     try:
                         WebDriverWait(self.driver, timeout).until(EC.presence_of_element_located(locator)).click()
+                        print(f"✅ Успішно клікнули по локатору: {locator} (presence_of_element_located)")
+                        time.sleep(2)
+                        return
                     except TimeoutException:
                         print(f"⏳ Час очікування вичерпано для видимості елемента {locator}. Не вдалося клікнути.")
-            time.sleep(2)
+
 
 
 
