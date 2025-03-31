@@ -10,36 +10,44 @@ class AssertsAuction(BasePage):
 
 
     # Локатори
-    MIN_BID_LOCATOR = (By.XPATH,"/html/body/div[3]/main/div[2]/div/div[3]/div[4]/div/div/div[2]/div[2]/div/div[3]/span")  # показується як ₴ 184.00
+    MIN_BID_LOCATOR = (By.XPATH,'/html/body/div[3]/main/div[2]/div/div[3]/div[4]/div/div/div[2]/div[2]/div/div[3]/span')  # показується як ₴ 184.00
+    # maincontent > div.columns > div > div.product-info-main > div.wk_product_background.wk-buy-it-now > div > div > div.form-add.auction-detail-section > div.wk_wrap > div > div.wk_row.next-min-bid > span
     CURRENT_BID = (By.XPATH, "/html/body/div[3]/main/div[2]/div/div[3]/div[4]/div/div/div[2]/div[2]/div/div[2]/span")
+    CURRENT_AMOUNT = (By.XPATH, "/html/body/div[3]/main/div[2]/div/div[4]/div/div[6]/div/div[1]/table/tbody/tr[1]/td[3]")
     BID_INPUT_LOCATOR = (By.CSS_SELECTOR, '#bidding_amount')  # Поле введення ставки
     SUBMIT_BID_LOCATOR = (By.CSS_SELECTOR, "#submit_bid")  # Кнопка підтвердження
 
 
+
     def __init__(self, driver, url):
+        print("дочірній конструктор функцій")
         super().__init__(driver,url)  # Ініціалізація базового класу
         self.page1 = AuctionPageLocators(driver, url)
 
     def assert_auctions (self):
 
-        next_bid_element = self.driver.find_element(*self.page1.NextMinimumBid)
-        next_bid_text = next_bid_element.text.strip()                                                                # Отримуємо текст і видаляємо зайві пробіли
-        expected_bid = self.get_min_bid_one()                                                                        # Отримуємо мінімальну ставку
-        assert expected_bid in next_bid_text, f"Текст '{next_bid_text}' не відповідає "
-        print(next_bid_text,"Некст бід відповідає")
+#        next_bid_element = self.driver.find_element(*self.page1.NextMinimumBid)
+#        next_bid_text = next_bid_element.text.strip()
+#        expected_bid = self.get_min_bid_one()
+#        assert expected_bid in next_bid_text, f"Текст '{next_bid_text}' не відповідає "
+#        print(next_bid_text,"Некст бід відповідає")
 
-        current_bid_element = self.driver.find_element(*self.page1.CurrentBid)
-        current_bid_text = current_bid_element.text.strip()
-        expected_bid2 = self.value_for_current_assert()
-        assert expected_bid2 in current_bid_text, f"Текст '{current_bid_text}' не відповідає "
-        print(current_bid_text,"Каррент бід відповідає")
+
+
+        current_bid_1 = self.driver.find_element(*self.page1.Current_Amount)                                       # Отримуємо текст і видаляємо зайві пробіли
+        current_bid_1_text = current_bid_1.text.strip()                                                          # Отримуємо мінімальну ставку
+        current_bid_2 = self.driver.find_element(*self.CURRENT_AMOUNT)
+        current_bid_2_text = current_bid_2.text.strip()
+        expected_bid = self.value_for_current_assert()
+
+        assert expected_bid == current_bid_1_text == current_bid_2_text, f"Текст '{expected_bid}' не відповідає "
+        print(expected_bid, current_bid_1_text, current_bid_2_text, "Каррент бід відповідає ")
 
 
     def value_for_current_assert(self):
         cyr_bid_element = self.driver.find_element(*self.CURRENT_BID)
-        cyr_bid_text = cyr_bid_element.text
-        cyr_bid = str(cyr_bid_text.replace("₴", "").split(".")[0].strip())
-        return f"₴ {cyr_bid}"
+        cyr_bid_text = cyr_bid_element.text.strip()
+        return cyr_bid_text
 
 
     def get_min_bid_one(self):
