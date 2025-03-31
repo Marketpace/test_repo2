@@ -1,6 +1,5 @@
 from selenium import webdriver
 import pytest
-import time
 from selenium.webdriver.chrome.options import Options
 from selenium.webdriver.common.by import By
 from selenium.webdriver.common.keys import Keys
@@ -16,7 +15,7 @@ def driver():
     driver = webdriver.Chrome(options=chrome_options)
 #   driver.get("https://store-stage2.softserveinc.com")    не треба , бо є в BasePage
 
+    driver.implicitly_wait(8)
     driver.find_element(By.TAG_NAME, "body").send_keys(Keys.PAGE_DOWN)
-    time.sleep(4)
     yield driver
     driver.quit()
