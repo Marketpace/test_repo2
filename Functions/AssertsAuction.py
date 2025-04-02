@@ -132,6 +132,17 @@ class AssertsAuction(BasePage):
         assert bid_value == expected_bid, f"❌ Очікувана ціна {expected_bid}, але знайдено {bid_value}"
         print(f"✅ Перевірка пройшла успішно! {auction_name_text2}: {expected_bid}")
 
+    @staticmethod
+    def auction_edit_click_seller_dashboard(self):
+        auction_edit_text = "Laptop HP ProBook 440 G7 [63599]"
+
+        row_xpath = f"//div[@class='data-grid-cell-content' and text()='{auction_edit_text}']/ancestor::tr"
+        # Шлях до кнопки "edit" у тому ж рядку
+        edit_button_xpath = f"{row_xpath}/td[21]/a"
+        return (By.XPATH, edit_button_xpath)
+
+
+
 
     def value_for_current_assert(self):               #Потрібно внизу інших методів, бо вони ссилаються на цей метод
                                    # глобальна зміна потрібна , бо локатор Карент Бід на сторінці Аукціону, а ми перевіряємо ще на інших сторінках, і воно не бачить локатор Карент Бід з першої сторінки Аукціону
