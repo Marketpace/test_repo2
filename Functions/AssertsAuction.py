@@ -6,7 +6,9 @@ from selenium.webdriver.chrome.options import Options
 from selenium import webdriver
 
 auction_element = None
-#cyr_bid_text = None
+#cyr_bid_text = None         Глобальна зміна визвана в конструкторі, вирішує проблему якщо, дві сторінки, і нам потрібно локатор з першої використитати на другій.
+                             #Також була проблема, два драйвери - Інкогніто і звичайний. І воно окреом для кожного драйвера записую. Тобто якщо у нас 3 ставки, і
+                             # два браузери, то на третю ставку воно буде брати перщий Бід
 
 
 class AssertsAuction(BasePage):
@@ -60,10 +62,16 @@ class AssertsAuction(BasePage):
 
 
     def assert_auctions(self):
+
         current_bid_1 = self.driver.find_element(*self.page1.Current_Amount)                                       # Отримуємо текст і видаляємо зайві пробіли
         current_bid_1_text = current_bid_1.text.strip()                                                          # Отримуємо мінімальну ставку
         current_bid_2 = self.driver.find_element(*self.CURRENT_AMOUNT)
         current_bid_2_text = current_bid_2.text.strip()
+
+        # Якщо глобальна змінна пусте, то перезаписуємо її значення
+        self.cyr_bid_text = self.driver.find_element(*self.CURRENT_BID).text.strip()
+        print(f"🔄 Перезаписуємо значення в класі: {self.cyr_bid_text}")
+
         expected_bid = self.value_for_current_assert()
         assert expected_bid == current_bid_1_text == current_bid_2_text, f"Текст '{expected_bid}' не відповідає "
         print(expected_bid, current_bid_1_text, current_bid_2_text, "Каррент бід відповідає ")
@@ -125,8 +133,8 @@ class AssertsAuction(BasePage):
         print(f"✅ Перевірка пройшла успішно! {auction_name_text2}: {expected_bid}")
 
 
-    def value_for_current_assert(self):           #Потрібно внизу інших методів, бо вони ссилаються на цей метод
-        global cyr_bid_text
+    def value_for_current_assert(self):               #Потрібно внизу інших методів, бо вони ссилаються на цей метод
+                                   # глобальна зміна потрібна , бо локатор Карент Бід на сторінці Аукціону, а ми перевіряємо ще на інших сторінках, і воно не бачить локатор Карент Бід з першої сторінки Аукціону
         if self.cyr_bid_text is None:                  #саме така конструкція, щоб працювало з глобальною змінною - для перевірки
             self.cyr_bid_text = self.driver.find_element(*self.CURRENT_BID).text.strip()
             print(f"✅ Використовуємо збережене значення: {self.cyr_bid_text}")
