@@ -1,5 +1,6 @@
 import time
 import pytest
+from selenium.webdriver.common.by import By
 from Pages.HomePageLocators import HomePageLocators
 from Functions.AssertsAuction import AssertsAuction
 from Pages.AuctionPageLocators import AuctionPageLocators
@@ -7,18 +8,20 @@ import pyautogui
 
 
 @pytest.mark.smoke
-def test_market_ui4(driver,driver_incognito):
+def test_market_ui4(driver, driver_incognito):
 
     TestAuction4 = AssertsAuction(driver_incognito, "https://store-stage2.softserveinc.com/en_UA/customer/external/login")
     TestAuction4.open()
     time.sleep(3)
-    TestAuction4.do_send_keys(HomePageLocators.Email,"6737@ukr.net")
+    TestAuction4.do_send_keys(HomePageLocators.Email, "6737@ukr.net")
     TestAuction4.do_send_keys(HomePageLocators.PasswordEx,"Password1")
     TestAuction4.do_click(HomePageLocators.SignIn)
     time.sleep(7)
 
     TestAuction4.do_click(HomePageLocators.RecentlyAdded2)
     TestAuction4.wait(AuctionPageLocators.Time2)
+#    Auction_Name = driver.find_element(AssertsAuction.Auction_Name).text.strip()
+    TestAuction4.auction_name()
     TestAuction4.get_min_bid_one()
     TestAuction4.do_click(AuctionPageLocators.PlaceBid)
     TestAuction4.do_click(AuctionPageLocators.Confirm)
@@ -31,7 +34,23 @@ def test_market_ui4(driver,driver_incognito):
     time.sleep(3)
     TestAuction4.do_click(HomePageLocators.Arrow)
     TestAuction4.do_click(HomePageLocators.MyAccount)
-    TestAuction4.do_click(HomePageLocators.MY_ORDERS)
+    TestAuction4.do_click(AssertsAuction.My_Account_Auction_Bid_Details)
+    time.sleep(3)
+    TestAuction4.auction_bid_my_account()
+    time.sleep(3)
+    TestAuction4.open_new_tab("https://store-stage2.softserveinc.com")
+    time.sleep(1)
+    TestAuction4.switch_to_tab(-1) #на останню відкриту
+    time.sleep(1)
+    TestAuction4.do_click(HomePageLocators.SELLER_DASHBOARD_LINK)
+    time.sleep(8)
+    TestAuction4.do_click(HomePageLocators.SELLER_DASHBOARD_AUCTION)
+    time.sleep(1)
+    TestAuction4.do_click(HomePageLocators.SELLER_DASHBOARD_AUCTION_LIST)
+    time.sleep(3)
+    TestAuction4.do_click(HomePageLocators.SELLER_DASHBOARD_AUCTION_VIEW)
+    time.sleep(2)
+    TestAuction4.assert_auctions_seller_dashboard_bid()
     time.sleep(3)
     pyautogui.hotkey("alt", "tab")
     time.sleep(3)
@@ -49,14 +68,17 @@ def test_market_ui4(driver,driver_incognito):
 
     TestAuction2.wait(AuctionPageLocators.Time2)
     TestAuction2.success_auctions_autobid()
+    time.sleep(7)
     TestAuction2.do_click(AuctionPageLocators.AUCTION_DETAILS_TAB)
     TestAuction2.assert_auctions()
-    time.sleep(3)
+    time.sleep(8)
     pyautogui.hotkey("alt", "tab")
 
 
     time.sleep(8)
     TestAuction4.switch_to_tab(0)
+    time.sleep(3)
+    driver_incognito.refresh()
     time.sleep(3)
     TestAuction4.wait(AuctionPageLocators.Time2)
     TestAuction4.get_min_bid_one()
@@ -65,9 +87,13 @@ def test_market_ui4(driver,driver_incognito):
     TestAuction4.do_click(AuctionPageLocators.Confirm)
 
     TestAuction4.wait(AuctionPageLocators.Time2)
-    TestAuction4.failed_auctions_bid()                                 # ставить ставку але чогось Failed
+    TestAuction4.success_auctions_bid()                                 # ставить ставку але чогось Failed
     TestAuction4.do_click(AuctionPageLocators.AUCTION_DETAILS_TAB)
     TestAuction4.assert_auctions()
+    time.sleep(3)
+    TestAuction4.switch_to_tab(1)
+    time.sleep(5)
+    TestAuction4.switch_to_tab(2)
     time.sleep(3)
 
 

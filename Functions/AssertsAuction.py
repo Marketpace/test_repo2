@@ -6,7 +6,7 @@ from selenium.webdriver.chrome.options import Options
 from selenium import webdriver
 
 auction_element = None
-cyr_bid_text = None
+#cyr_bid_text = None
 
 
 class AssertsAuction(BasePage):
@@ -32,7 +32,7 @@ class AssertsAuction(BasePage):
         print("дочірній конструктор функцій")
         self.page1 = AuctionPageLocators(driver, url)
         super().__init__(driver, url)  # Ініціалізація базового класу
-#        self.cyr_bid_text = None  # 🔹 Оголошуємо змінну в класі
+        self.cyr_bid_text = None  # 🔹 Оголошуємо змінну в класі
 
 
     def success_auctions_bid (self):
@@ -127,10 +127,10 @@ class AssertsAuction(BasePage):
 
     def value_for_current_assert(self):           #Потрібно внизу інших методів, бо вони ссилаються на цей метод
         global cyr_bid_text
-        if cyr_bid_text is None:                  #саме така конструкція, щоб працювало з глобальною змінною - для перевірки
-            cyr_bid_text = self.driver.find_element(*self.CURRENT_BID).text.strip()
-            print(f"✅ Використовуємо збережене значення: {cyr_bid_text}")
-        return cyr_bid_text
+        if self.cyr_bid_text is None:                  #саме така конструкція, щоб працювало з глобальною змінною - для перевірки
+            self.cyr_bid_text = self.driver.find_element(*self.CURRENT_BID).text.strip()
+            print(f"✅ Використовуємо збережене значення: {self.cyr_bid_text}")
+        return self.cyr_bid_text
 
 
 
