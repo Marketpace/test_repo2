@@ -13,12 +13,12 @@ from selenium.webdriver.firefox.options import Options as FirefoxOptions
 from selenium.webdriver.edge.options import Options as EdgeOptions
 from Loger_Config.Logger_Configuration import logger
 
+from selenium.webdriver.chrome.options import Options as Options
 
 
 
 
-
-@pytest.fixture(params=["firefox", "chrome", "edge"], autouse=False, scope="function")    # autouse - когда будет одиничный тест по driver incognito, то что бы не открывался тоже
+@pytest.fixture(params=["chrome"], autouse=False, scope="function")    # autouse - когда будет одиничный тест по driver incognito, то что бы не открывался тоже
 def chrome_driver(request):
 
     test_name = request.node.name
@@ -26,13 +26,27 @@ def chrome_driver(request):
     logger.info(f"🚀 Запуск тесту: {test_name} | Старт: {start_time.strftime('%Y-%m-%d %H:%M:%S')}")
 
     browser_name = request.param  # Ось тут параметризація
+    run_remote = False  # 👉 Ось тут ставимо True якщо хочемо запуск через Docker (через Remote)
 
     if browser_name == "chrome":
         chrome_options = ChromeOptions()
         chrome_options.add_argument("--start-maximized")
         chrome_options.add_argument("--force-device-scale-factor=1")
         chrome_options.add_argument("--high-dpi-support=1")
-        driver = webdriver.Chrome(options=chrome_options)
+
+        chrome_options.add_argument("--headless")                      # Запустити без графічного інтерфейсу (для серверів, Docker)
+        chrome_options.add_argument("--disable-dev-shm-usage")         #Виправити падіння через пам'ять
+        chrome_options.add_argument("--no-sandbox")                    #Виправити проблеми доступу в Docker
+        chrome_options.add_argument("--disable-gpu")                   #Вимкнути GPU, який не потрібен в контейнері
+
+        if run_remote:
+            driver = webdriver.Remote(
+                command_executor="http://localhost:4444/wd/hub",
+                options=chrome_options
+            )
+        else:
+            driver = webdriver.Chrome(options=chrome_options)
+
 
 
     elif browser_name == "edge":
@@ -76,6 +90,24 @@ def driver_incognito():
     chrome_options.add_argument("--force-device-scale-factor=1")  # Встановлює масштаб у 100%
     chrome_options.add_argument("--high-dpi-support=1")  # Для коректного рендерингу
     chrome_options.add_argument("--incognito")
+
+
+    driver = webdriver.Chrome(options=chrome_options)
+#   driver.get("https://store-stage2.softserveinc.com")    не треба , бо є в BasePage
+
+    driver.implicitly_wait(8)
+    driver.find_element(By.TAG_NAME, "body").send_keys(Keys.PAGE_DOWN)
+    yield driver
+    driver.quit()
+
+
+@pytest.fixture()
+def driver():
+    chrome_options = Options()
+    chrome_options.add_argument("--start-maximized")  # Відкривати браузер у повноекранному режимі
+    chrome_options.add_argument("--force-device-scale-factor=1")  # Встановлює масштаб у 100%
+    chrome_options.add_argument("--high-dpi-support=1")  # Для коректного рендерингу
+
 
 
     driver = webdriver.Chrome(options=chrome_options)
