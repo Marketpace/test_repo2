@@ -9,3 +9,10 @@ def test_pdf_table_extraction():
             assert table is not None, "❌ Таблиця не знайдена"
 
 
+
+
+
+
+
+
+
