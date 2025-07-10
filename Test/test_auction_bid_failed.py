@@ -7,7 +7,7 @@ from Pages.AuctionPageLocators import AuctionPageLocators
 
 
 
-@pytest.mark.smoke
+
 def test_m_auction_bid_failed(driver):
 
     auction = AssertsAuction(driver, "https://store-stage2.softserveinc.com")

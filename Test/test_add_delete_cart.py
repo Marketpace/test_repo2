@@ -12,7 +12,7 @@ from Loger_Config.Logger_Configuration import logger
 @pytest.mark.smoke
 def test_m_add_to(chrome_driver):
 
-    auction = AssertsAuction(chrome_driver, "https://store-stage2.softserveinc.com/en_UA/customer/external/login")
+    auction = AssertsAuction(chrome_driver)
     auction.open()
     auction.do_send_keys(HomePageLocators.Email, "6737@ukr.net")
     auction.do_send_keys(HomePageLocators.PasswordEx, "Password1")

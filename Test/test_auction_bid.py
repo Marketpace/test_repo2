@@ -7,10 +7,15 @@ from Pages.AuctionPageLocators import AuctionPageLocators
 
 
 
-@pytest.mark.smoke
-def test_m_auction_bid(driver):
+@pytest.mark.regression      # Цей тест входить у групу regression
+@pytest.mark.smoke           # І водночас у групу smoke
+@pytest.mark.order(1)        # Має виконуватись першим
 
-    auction = AssertsAuction(driver, "https://store-stage2.softserveinc.com")
+def test_m_auction_bid(chrome_driver):
+
+    test_driver = chrome_driver
+
+    auction = AssertsAuction(test_driver, "https://store-stage2.softserveinc.com")
     auction.open()
     time.sleep(3)
 
@@ -37,6 +42,6 @@ def test_m_auction_bid(driver):
     auction.do_click(HomePageLocators.SELLER_DASHBOARD_AUCTION)
     auction.do_click(HomePageLocators.SELLER_DASHBOARD_AUCTION_LIST)
 #   auction.do_click(HomePageLocators.SELLER_DASHBOARD_AUCTION_VIEW)
-    auction.do_click(AssertsAuction.auction_edit_click_seller_dashboard(driver))
+    auction.do_click(AssertsAuction.auction_edit_click_seller_dashboard(chrome_driver))
     auction.assert_auctions_seller_dashboard_bid()
     time.sleep(3)

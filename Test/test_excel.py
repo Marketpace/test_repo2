@@ -1,3 +1,4 @@
+import pandas
 import pandas as pd
 import re
 
@@ -23,6 +24,13 @@ def test_assert_excel():
         assert re.match(email_pattern, str(email)), f"❌ Некоректний email: {email}"
 
     print("✅ Усі перевірки пройдено успішно!")
+
+
+
+
+
+
+
 
 
 

@@ -7,7 +7,7 @@ from Pages.AuctionPageLocators import AuctionPageLocators
 
 
 
-@pytest.mark.smoke
+@pytest.mark.regression
 def test_m_auction_bid_autobid(driver):
 
     auction = AssertsAuction(driver, "https://store-stage2.softserveinc.com")
@@ -17,12 +17,16 @@ def test_m_auction_bid_autobid(driver):
     auction.do_click(HomePageLocators.RecentlyAdded2)
     auction.wait(AuctionPageLocators.Time2)
     auction.auction_name()
+    auction.get_min_bid_one()
+    auction.do_click(AuctionPageLocators.PlaceBid)
+    auction.do_click(AuctionPageLocators.Confirm)
+    auction.wait(AuctionPageLocators.Time2)
     auction.do_click(AuctionPageLocators.AutoBid)
     auction.get_min_bid_one()
     auction.do_click(AuctionPageLocators.PlaceBid)
     auction.do_click(AuctionPageLocators.Confirm)
     auction.wait(AuctionPageLocators.Time2)
-    auction.success_auctions_bid()
+    auction.success_auctions_autobid()
     auction.do_click(AuctionPageLocators.AUCTION_DETAILS_TAB)
     auction.assert_auctions()
     auction.open_new_tab("https://store-stage2.softserveinc.com")

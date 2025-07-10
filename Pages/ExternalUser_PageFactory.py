@@ -1,6 +1,7 @@
 from selenium.webdriver.common.by import By
+from Base.BasePage import BasePage
 
-class LoginPage:
+class LoginPage(BasePage):
     def __init__(self, driver):
         self.driver = driver
 
@@ -27,3 +28,4 @@ class LoginPage:
         self.username_field.send_keys(username)
         self.password_field.send_keys(password)
         self.login_button.click()
+

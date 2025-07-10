@@ -32,3 +32,12 @@ def test_m_stripe_failed(driver):
     payment.do_click(ShippingPageLocators.Next)
     payment.do_click(ShippingPageLocators.RecepientDetailsNext)
     time.sleep(1)
+
+    payment.do_click(HomePageLocators.Arrow)
+    payment.do_click(HomePageLocators.MyAccount)
+    payment.do_click(AssertOrderStatus.MY_ORDERS)
+    time.sleep(3)
+    payment.nova_poshta_shipped()
+    payment.do_click(AssertOrderStatus.SELLER_DASHBOARD_LINK)
+    payment.mono_paid_assert_seller()
+    time.sleep(7)

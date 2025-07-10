@@ -14,6 +14,8 @@ def test_login_valid_user():
         "password": password
     }
 
+#    requests.post(url,json=data)
+
     # Надсилаємо POST запит для авторизації
     response = requests.post(url, json=data)
 

@@ -4,20 +4,31 @@ import time
 from selenium.webdriver.support.wait import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.common.exceptions import TimeoutException
+from selenium.webdriver.support.ui import Select
+import configparser
+from Loger_Config.Logger_Configuration import logger
+import os
 
 
 
 class BasePage:
 
-        def __init__(self, driver, url, implicit_wait=5):
+        def __init__(self, driver, url=None, implicit_wait=5):
+            if url is None:
+                print("урл Ноне")
+                self.config = configparser.ConfigParser()
+                self.config.read('C:/Users/hbilo/Desktop/P/pythonProject1/Config/config.ini')
+                country = os.getenv("COUNTRY", "ua")  # За замовчуванням беремо 'ua', якщо COUNTRY не задано
+                self.url = self.config['urls'][country]  # Отримуємо URL з конфігурації
+            else:
                 print("батьківський конструктор")
                 self.driver = driver
-                self.url = url
+                self.url = url if url else "https://google.com"  # Якщо URL не передано, використовуємо значення за замовчуванням
                 self.driver.implicitly_wait(implicit_wait)
 
-
         def open(self):
-                self.driver.get(self.url)
+            self.driver.get(self.url)  # Відкриваємо сайт з отриманим URL
+            print(f"Opening {self.url}")  # Лог для перевірки
 
         def find(self, locator):
             """Пошук елемента за локатором"""
@@ -27,36 +38,48 @@ class BasePage:
             element = self.driver.find_element(*locator)
             return element
 
+        def get_text(self, locator):
+            return self.driver.find_element(*locator).text
+
+
+        def highlight(self, locator):
+            element = self.driver.find_element(*locator)
+            self.driver.execute_script("arguments[0].style.border='3px solid red'", element)
+            return element
+
+
 
 
         def do_click(self, locator, timeout=10):                    #на кожному блоці важливі відступи try - except , бо я кщо на одному рівні то прицює незалежно одни від одного
 #            for locator in locators:
             time.sleep(1)
+            print("до кліку")
             try:
+                logger.debug(f"🔍Перевірка на клікабельність елемента: {locator} з таймаутом {timeout} секунд.")
                 WebDriverWait(self.driver, timeout).until(EC.element_to_be_clickable(locator)).click()
-                print(f"✅ Успішно клікнули по локатору: {locator} (element_to_be_clickable)")
+                logger.info(f"✅ Успішно клікнули по локатору: {locator} (element_to_be_clickable)")
                 time.sleep(2)
                 return
             except TimeoutException:
-                print(f"⏳ Час очікування вичерпано для клікабельності елемента {locator}. Пробуємо другий метод.")
+                logger.warning(f"⏳ Час очікування вичерпано для клікабельності елемента {locator}. Пробуємо другий метод.")
 
 
                 try:
                     WebDriverWait(self.driver, timeout).until(EC.visibility_of_element_located(locator)).click()
-                    print(f"✅ Успішно клікнули по локатору: {locator} (visibility_of_element_located)")
+                    logger.info(f"✅ Успішно клікнули по локатору: {locator} (visibility_of_element_located)")
                     time.sleep(2)
                     return
                 except TimeoutException:
-                    print(f"⏳ Час очікування вичерпано для видимості елемента {locator}.  Пробуємо третій метод.")
+                    logger.warning(f"⏳ Час очікування вичерпано для видимості елемента {locator}.  Пробуємо третій метод.")
 
 
                     try:
                         WebDriverWait(self.driver, timeout).until(EC.presence_of_element_located(locator)).click()
-                        print(f"✅ Успішно клікнули по локатору: {locator} (presence_of_element_located)")
+                        logger.info(f"✅ Успішно клікнули по локатору: {locator} (presence_of_element_located)")
                         time.sleep(2)
                         return
                     except TimeoutException:
-                        print(f"⏳ Час очікування вичерпано для видимості елемента {locator}. Не вдалося клікнути.")
+                        logger.error(f"🟠 Час очікування вичерпано для видимості елемента {locator}. Не вдалося клікнути.")
             time.sleep(1)
 
         def open_new_tab(self, url):
@@ -76,12 +99,26 @@ class BasePage:
 
         def do_send_keys(self, locator, value, timeout=5):
 #               self.wait_for_page_load()
-                WebDriverWait(self.driver, 10).until(EC.element_to_be_clickable((locator))).send_keys(value)
+                element = WebDriverWait(self.driver, 10).until(EC.element_to_be_clickable(locator))
+                element.clear()
+                element.send_keys(value)
                 time.sleep(2)
 
 
+        def do_select(self, locator, value):
+            select_element = self.driver.find_element(*locator)
+            Select(select_element).select_by_value(value)
 
 
+
+        def wait_for_loader_to_disappear(driver, timeout=10):
+            try:
+                WebDriverWait(driver, timeout).until(
+                    EC.invisibility_of_element_located((By.ID, "loader"))
+                )
+            except:
+                print("⚠️ Лоадер не зник за відведений час")
+                raise
 
 
 
@@ -129,4 +166,14 @@ class BasePage:
 
 #        def do_click(self, locator, timeout=5):
 #                WebDriverWait(self.driver, 10).until(EC.presence_of_element_located(locator)).click()
+
+def test_debug():
+    driver = webdriver.Chrome()
+    driver.get("https://google.com")
+    search = driver.find_element(By.NAME, "q")  # ← тут breakpoint
+    search.send_keys("debug")
+    driver.quit()
+
+if __name__ == "__main__":
+    test_debug()
 

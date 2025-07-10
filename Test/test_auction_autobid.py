@@ -7,7 +7,7 @@ from Pages.AuctionPageLocators import AuctionPageLocators
 
 
 
-@pytest.mark.smoke
+@pytest.mark.regression
 def test_m_auction_autobid(driver):
 
     auction = AssertsAuction(driver, "https://store-stage2.softserveinc.com")

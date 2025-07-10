@@ -19,3 +19,6 @@ def test_ukraine_exists():
 
     assert result is not None, "❌ Ukraine not found in database!"
     print("✅ Ukraine is present in the database.")
+
+
+

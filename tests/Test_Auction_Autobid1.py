@@ -1,12 +1,12 @@
 from Pages.MyAccountPage import MyAccountPage
 import time
-from Pages.AuctionPageLocators import AuctionPage
+from Pages.AuctionPageLocators import AuctionPageLocators
 from selenium.webdriver.common.by import By
 import pytest
 
 class TestAuctionAutoBid1:
 
-        @pytest.mark.regression
+
         def test_auction_autobid1(self,driver):
             User1 = MyAccountPage(driver, "https://store-stage2.softserveinc.com/")
             User1.open()

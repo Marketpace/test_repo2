@@ -5,10 +5,14 @@ from Pages.AuctionPageLocators import AuctionPageLocators
 from selenium.webdriver.chrome.options import Options
 from selenium import webdriver
 
-auction_element = None
+
+
+
+auction_element = None        # None - це означає що змінна отримає значення пізніше
 #cyr_bid_text = None         Глобальна зміна визвана в конструкторі, вирішує проблему якщо, дві сторінки, і нам потрібно локатор з першої використитати на другій.
                              #Також була проблема, два драйвери - Інкогніто і звичайний. І воно окреом для кожного драйвера записую. Тобто якщо у нас 3 ставки, і
                              # два браузери, то на третю ставку воно буде брати перщий Бід
+
 
 
 class AssertsAuction(BasePage):
@@ -28,12 +32,11 @@ class AssertsAuction(BasePage):
 
 
 
-
-
-    def __init__(self, driver, url):
+    def __init__(self, driver, url=None):
         print("дочірній конструктор функцій")
         self.page1 = AuctionPageLocators(driver, url)
         super().__init__(driver, url)  # Ініціалізація базового класу
+
         self.cyr_bid_text = None  # 🔹 Оголошуємо змінну в класі
 
 
@@ -127,6 +130,9 @@ class AssertsAuction(BasePage):
         row = self.driver.find_element(By.XPATH,f"//td[@data-th='Product Name ']/a/span[text()='{auction_name_text2}']/parent::a/parent::td/parent::tr")
         bid_value = row.find_element(By.XPATH, "./td[2]").text.strip()
         print(f"🔎 Знайдено продукт: {auction_name_text2} | Його ставка: {bid_value}")
+
+
+
         # Перевіряємо через assert
         expected_bid = self.value_for_current_assert()                                                                                     #"₴ 33,780.00"
         assert bid_value == expected_bid, f"❌ Очікувана ціна {expected_bid}, але знайдено {bid_value}"
@@ -134,7 +140,7 @@ class AssertsAuction(BasePage):
 
     @staticmethod
     def auction_edit_click_seller_dashboard(self):
-        auction_edit_text = "Laptop HP ProBook 440 G7 [63599]"
+        auction_edit_text = "Laptop HP ProBook 440 G7 [63598]"
 
         row_xpath = f"//div[@class='data-grid-cell-content' and text()='{auction_edit_text}']/ancestor::tr"
         # Шлях до кнопки "edit" у тому ж рядку

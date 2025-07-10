@@ -28,3 +28,12 @@ def test_m_mono_pending(driver):
     payment.do_click(ShippingPageLocators.Next)
     payment.do_click(ShippingPageLocators.RecepientDetailsNext)
     payment.do_click(PaymentPageLocators.CheckboxMonopay)
+
+    payment.do_click(HomePageLocators.Arrow)
+    payment.do_click(HomePageLocators.MyAccount)
+    payment.do_click(AssertOrderStatus.MY_ORDERS)
+    time.sleep(3)
+    payment.nova_poshta_shipped()
+    payment.do_click(AssertOrderStatus.SELLER_DASHBOARD_LINK)
+    payment.mono_paid_assert_seller()
+    time.sleep(7)

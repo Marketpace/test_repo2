@@ -20,12 +20,12 @@ def test_m_filters3_orders(driver):
     time.sleep(3)
 
     # Сортування для кожної колонки
-    for column_index in range(3):  # Перевіряємо перші три колонки
+    for column_index in range(5):  # Перевіряємо перші три колонки
         print(f"\nТестування сортування для колонки {column_index + 1}")
 
         # Отримуємо значення до сортування
-        rows = driver.find_elements(By.XPATH, "//table/tbody/tr")
-        original_values = []
+        rows = driver.find_elements(By.XPATH, "//table/tbody/tr")              # це буде список , а не один обьект
+        original_values = []                                                   # Створення порожнього списку з ім’ям,  є в путівнику
         for row in rows:
             cell = row.find_elements(By.TAG_NAME, "td")[column_index]
             original_values.append(cell.text)

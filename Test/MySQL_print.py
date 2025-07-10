@@ -10,7 +10,7 @@ def test_print_all_countries():
     )
 
     cursor = connection.cursor()
-    cursor.execute('SELECT * FROM Country')  # Вибираємо всі поля і всі рядки
+    cursor.execute('SELECT * FROM countrylanguage')  # Вибираємо всі поля і всі рядки
 
     rows = cursor.fetchall()
 

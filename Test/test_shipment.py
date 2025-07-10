@@ -9,7 +9,7 @@ from Pages.ShippingPageLocators import ShippingPageLocators
 
 
 
-def test_m_mono_paid(chrome_driver):
+def test_m_shipment(chrome_driver):
 
     shipment = AssertOrderStatus(chrome_driver, "https://store-stage2.softserveinc.com")
     shipment.open()

@@ -8,7 +8,7 @@ from selenium.webdriver.common.by import By
 
 class TestAuctionBid1:
 
-    @pytest.mark.regression
+    @pytest.mark.smoke
     def test_auction_bid1(self, driver):
         User1 = MyAccountPage(driver, "https://store-stage2.softserveinc.com/")
         User1.open()

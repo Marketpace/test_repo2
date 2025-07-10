@@ -22,3 +22,5 @@ def print_xml_structure(file_path):
 
 # Запуск друку
 print_xml_structure("C:/Users/hbilo/Downloads/e_invoice_401.xml")
+
+

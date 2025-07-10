@@ -6,6 +6,7 @@ from Functions.AssertOrderStatus import AssertOrderStatus
 from Pages.PaymentPageLocators import PaymentPageLocators
 from Pages.ProductPageLocators import ProductPageLocators
 from Pages.ShippingPageLocators import ShippingPageLocators
+from Pages.MyAccountPage import MyAccountPage
 
 
 def test_m_mono_failed_paid(driver):
@@ -28,3 +29,19 @@ def test_m_mono_failed_paid(driver):
     payment.do_click(ShippingPageLocators.Next)
     payment.do_click(ShippingPageLocators.RecepientDetailsNext)
     payment.do_click(PaymentPageLocators.CheckboxMonopay)
+
+    payment.do_click(HomePageLocators.Arrow)
+    payment.do_click(HomePageLocators.MyAccount)
+    payment.do_click(AssertOrderStatus.MY_ORDERS)
+    time.sleep(3)
+    payment.nova_poshta_shipped()
+    payment.do_click(MyAccountPage.Pay_Order)
+
+
+    payment.do_click(HomePageLocators.Arrow)
+    payment.do_click(HomePageLocators.MyAccount)
+    payment.do_click(AssertOrderStatus.MY_ORDERS)
+    payment.nova_poshta_shipped()
+    payment.do_click(AssertOrderStatus.SELLER_DASHBOARD_LINK)
+    payment.mono_paid_assert_seller()
+    time.sleep(7)
