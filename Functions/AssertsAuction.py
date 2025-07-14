@@ -121,16 +121,29 @@ class AssertsAuction(BasePage):
         print(f"🔎 назва продукту: {auction_element}")
         return auction_element
 
-
-
     def get_product_text_from_modal(self) -> str:
         iframe = self.driver.find_element(By.XPATH, "//aside[contains(@class, '_show')]//iframe")
         srcdoc_html = iframe.get_attribute("srcdoc")
         soup = BeautifulSoup(srcdoc_html, "html.parser")
-        product_link = soup.find("a", string="Laptop HP ProBook 440 G7 [63494]")
-        self.product_notification = product_link.text.strip()  # якщо без селф то не зможемо її використувативи в інших функціях
-        print(self.product_notification)
+
+        try:
+            product_link = soup.find("a", string="Laptop HP ProBook 440 G7 [63494]")
+
+            if product_link:
+                self.product_notification = product_link.text.strip()
+                print(self.product_notification)
+            else:
+                print("❌ Продукт не знайдено в модалці")
+                self.product_notification = ""
+
+        except Exception as e:
+            print("❌ Помилка під час пошуку продукту в srcdoc:", e)
+            self.product_notification = ""
+
         return self.product_notification
+
+          # якщо без селф то не зможемо її використувативи в інших функціях
+
 
 
 
@@ -138,25 +151,27 @@ class AssertsAuction(BasePage):
     def auction_notification(self):
 
 
-        notification_elements = self.driver.find_elements(By.XPATH,"/html/body/div[2]/main/div[2]/div/div/div/div[4]/table/tbody/tr[1]/td[10]/div")
-        for element in notification_elements:
+        notification_elements = self.driver.find_elements(By.XPATH,"/html/body/div[2]/main/div[2]/div/div/div/div[4]/table/tbody/tr/td[10]")
+        for i, element in enumerate(notification_elements, start=1):
             element.click()
             time.sleep(3)
-            self.driver.find_element(By.XPATH, "/html/body/div[2]/main/div[2]/div/div/div/div[4]/table/tbody/tr[1]/td[10]/div/ul/li[1]").click()
+            self.driver.find_element(By.XPATH,f"/html/body/div[2]/main/div[2]/div/div/div/div[4]/table/tbody/tr[{i}]/td[10]/div/ul/li[1]").click()
             #Text_Product = self.driver.find_element(By.XPATH, '//td/a[contains(text(), "Laptop HP ProBook 440 G7")]').text
             #print(Text_Product)
             time.sleep(3)
             try:
-                self.get_product_text_from_modal()
                 if self.product_notification == "Laptop HP ProBook 440 G7 [63494]":
                     print("✅ Збіг знайдено, зупиняємось.")
                     break
                 else:
                     print("🔁 Не збіглось, шукаємо далі.")
-                    self.driver.find_element(By.XPATH, "/html/body/div[4]/aside[2]/div[2]/header/button").click()
+                    self.driver.find_element(By.CSS_SELECTOR,
+                                             "#html-body > div.modals-wrapper > aside.modal-slide.mpsmtp-modal-email._inner-scroll._show > div.modal-inner-wrap > header > button").click()
             except Exception as e:
                 print("❌ Помилка при обробці модалки:", e)
-                self.driver.find_element(By.XPATH, "/html/body/div[4]/aside[2]/div[2]/header/button").click()
+                self.driver.find_element(By.CSS_SELECTOR, "#html-body > div.modals-wrapper > aside.modal-slide.mpsmtp-modal-email._inner-scroll._show > div.modal-inner-wrap > header > button").click()
+                continue
+
 
 
 
