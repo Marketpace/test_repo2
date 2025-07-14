@@ -1,3 +1,5 @@
+import time
+from bs4 import BeautifulSoup
 from selenium.webdriver.common.by import By
 from Base.BasePage import BasePage
 from Pages.HomePageLocators import HomePageLocators
@@ -121,6 +123,45 @@ class AssertsAuction(BasePage):
 
 
 
+    def get_product_text_from_modal(self) -> str:
+        iframe = self.driver.find_element(By.XPATH, "//aside[contains(@class, '_show')]//iframe")
+        srcdoc_html = iframe.get_attribute("srcdoc")
+        soup = BeautifulSoup(srcdoc_html, "html.parser")
+        product_link = soup.find("a", string="Laptop HP ProBook 440 G7 [63494]")
+        self.product_notification = product_link.text.strip()  # якщо без селф то не зможемо її використувативи в інших функціях
+        print(self.product_notification)
+        return self.product_notification
+
+
+
+
+    def auction_notification(self):
+
+
+        notification_elements = self.driver.find_elements(By.XPATH,"/html/body/div[2]/main/div[2]/div/div/div/div[4]/table/tbody/tr[1]/td[10]/div")
+        for element in notification_elements:
+            element.click()
+            time.sleep(3)
+            self.driver.find_element(By.XPATH, "/html/body/div[2]/main/div[2]/div/div/div/div[4]/table/tbody/tr[1]/td[10]/div/ul/li[1]").click()
+            #Text_Product = self.driver.find_element(By.XPATH, '//td/a[contains(text(), "Laptop HP ProBook 440 G7")]').text
+            #print(Text_Product)
+            time.sleep(3)
+            try:
+                self.get_product_text_from_modal()
+                if self.product_notification == "Laptop HP ProBook 440 G7 [63494]":
+                    print("✅ Збіг знайдено, зупиняємось.")
+                    break
+                else:
+                    print("🔁 Не збіглось, шукаємо далі.")
+                    self.driver.find_element(By.XPATH, "/html/body/div[4]/aside[2]/div[2]/header/button").click()
+            except Exception as e:
+                print("❌ Помилка при обробці модалки:", e)
+                self.driver.find_element(By.XPATH, "/html/body/div[4]/aside[2]/div[2]/header/button").click()
+
+
+
+
+
     def auction_bid_my_account(self):
 
         auction_name_text2 = self.auction_name()                         #ссилка на фунцію auction_name
@@ -140,7 +181,7 @@ class AssertsAuction(BasePage):
 
     @staticmethod
     def auction_edit_click_seller_dashboard(self):
-        auction_edit_text = "Laptop HP ProBook 440 G7 [63598]"
+        auction_edit_text = "Laptop HP ProBook 440 G7 [63494]"
 
         row_xpath = f"//div[@class='data-grid-cell-content' and text()='{auction_edit_text}']/ancestor::tr"
         # Шлях до кнопки "edit" у тому ж рядку
