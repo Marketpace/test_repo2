@@ -121,28 +121,37 @@ class AssertsAuction(BasePage):
         print(f"🔎 назва продукту: {auction_element}")
         return auction_element
 
+
+
+
+
     def get_product_text_from_modal(self) -> str:
         iframe = self.driver.find_element(By.XPATH, "//aside[contains(@class, '_show')]//iframe")
         srcdoc_html = iframe.get_attribute("srcdoc")
         soup = BeautifulSoup(srcdoc_html, "html.parser")
 
-        try:
-            product_link = soup.find("a", string="Laptop HP ProBook 440 G7 [63494]")
+        self.product_notification = ""
+        self.product_price = ""
 
-            if product_link:
-                self.product_notification = product_link.text.strip()
-                print(self.product_notification)
-            else:
-                print("❌ Продукт не знайдено в модалці")
-                self.product_notification = ""
+        try:
+            # 1. Шукаємо назву товару по точному тексту
+            name_element = soup.find("a", string="Laptop HP ProBook 440 G7 [63494]")
+            if name_element:
+                self.product_notification = name_element.text.strip()
+                print(f"📦 Назва знайдена: {self.product_notification}")
+
+            # 2. Шукаємо ціну по точному тексту (наприклад, $499.00)
+                label = soup.find("td", string="Your Bid") or soup.find("td", string="Your New Bid")
+                self.product_price = label.find_next("td").find_next("td").text.strip()
+                print(f"💰 Ціна знайдена: {self.product_price}")
 
         except Exception as e:
-            print("❌ Помилка під час пошуку продукту в srcdoc:", e)
-            self.product_notification = ""
+            print("❌ Помилка при обробці модалки:", e)
 
-        return self.product_notification
+        return self.product_price and self.product_notification
 
           # якщо без селф то не зможемо її використувативи в інших функціях
+
 
 
 
@@ -159,11 +168,15 @@ class AssertsAuction(BasePage):
             #Text_Product = self.driver.find_element(By.XPATH, '//td/a[contains(text(), "Laptop HP ProBook 440 G7")]').text
             #print(Text_Product)
             time.sleep(3)
+            product_price, product_name = self.get_product_text_from_modal()
+            expected_name = self.auction_name()
+            expected_price = self.get_min_bid_one()
             try:
                 self.get_product_text_from_modal()  # 🔹 викликаємо метод, щоб оновити self.product_notification
 
-                if self.product_notification == "Laptop HP ProBook 440 G7 [63494]":
-                    print("✅ Збіг знайдено, зупиняємось.")
+                if self.product_notification == self.auction_name():
+                    assert self.product_price == self.get_min_bid_one()
+                    print(f"✅ Збіг знайдено, зупиняємось.{self.product_price} рівне {self.get_min_bid_one()}")
                     break
                 else:
                     print("🔁 Не збіглось, шукаємо далі.")
@@ -173,6 +186,9 @@ class AssertsAuction(BasePage):
                 print("❌ Помилка при обробці модалки:", e)
                 self.driver.find_element(By.CSS_SELECTOR, "#html-body > div.modals-wrapper > aside.modal-slide.mpsmtp-modal-email._inner-scroll._show > div.modal-inner-wrap > header > button").click()
                 continue
+
+
+
 
 
 
