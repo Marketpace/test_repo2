@@ -160,6 +160,8 @@ class AssertsAuction(BasePage):
             #print(Text_Product)
             time.sleep(3)
             try:
+                self.get_product_text_from_modal()  # 🔹 викликаємо метод, щоб оновити self.product_notification
+
                 if self.product_notification == "Laptop HP ProBook 440 G7 [63494]":
                     print("✅ Збіг знайдено, зупиняємось.")
                     break
