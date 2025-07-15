@@ -92,10 +92,19 @@ class AssertsAuction(BasePage):
     def get_min_bid_one(self):
         min_bid_element = self.driver.find_element(*self.MIN_BID_LOCATOR)  # з зірочкою можна любий   By.CSS_SELECTOR - By.XPATH - By.NAME
         min_bid_text = min_bid_element.text
-        min_bid = str(min_bid_text.replace("₴", "").split(".")[0].strip())  # форматуємо з -  ₴ 184.00  у  184
+        self.min_bid = str(min_bid_text.replace("₴", "").split(".")[0].strip())  # форматуємо з -  ₴ 184.00  у  184
         bid_input = self.driver.find_element(*self.BID_INPUT_LOCATOR)     # Вводимо мінімальну ставку в поле
-        bid_input.send_keys(min_bid)
-        return f"₴ {min_bid}"                                             # повертає значення для методу з ассертами
+        bid_input.send_keys(self.min_bid)
+        return f"₴ {self.min_bid}"                                             # повертає значення для методу з ассертами
+
+
+    def get_curr_bid_one(self):
+        min_bid_element = self.driver.find_element(*self.Current_BID_LOCATOR)  # з зірочкою можна любий   By.CSS_SELECTOR - By.XPATH - By.NAME
+        curr_bid_text = min_bid_element.text
+        self.curr_bid = str(curr_bid_text.replace("₴", "").split(".")[0].strip())
+        bid_input = self.driver.find_element(*self.BID_INPUT_LOCATOR)
+        bid_input.send_keys(self.curr_bid)
+        return f"₴ {self.curr_bid}"
 
 
 
@@ -124,8 +133,7 @@ class AssertsAuction(BasePage):
 
 
 
-
-    def get_product_text_from_modal(self) -> str:
+    def get_product_text_from_modal(self) -> tuple[str, str]:
         iframe = self.driver.find_element(By.XPATH, "//aside[contains(@class, '_show')]//iframe")
         srcdoc_html = iframe.get_attribute("srcdoc")
         soup = BeautifulSoup(srcdoc_html, "html.parser")
@@ -135,20 +143,20 @@ class AssertsAuction(BasePage):
 
         try:
             # 1. Шукаємо назву товару по точному тексту
-            name_element = soup.find("a", string="Laptop HP ProBook 440 G7 [63494]")
+            name_element = soup.find("a", string=auction_element)
             if name_element:
                 self.product_notification = name_element.text.strip()
                 print(f"📦 Назва знайдена: {self.product_notification}")
 
             # 2. Шукаємо ціну по точному тексту (наприклад, $499.00)
-                label = soup.find("td", string="Your Bid") or soup.find("td", string="Your New Bid")
+                label = soup.find("td", string="Your Bid") or soup.find("td", string="Your Auto Bid")
                 self.product_price = label.find_next("td").find_next("td").text.strip()
                 print(f"💰 Ціна знайдена: {self.product_price}")
 
         except Exception as e:
             print("❌ Помилка при обробці модалки:", e)
 
-        return self.product_price and self.product_notification
+        return self.product_price, self.product_notification
 
           # якщо без селф то не зможемо її використувативи в інших функціях
 
@@ -158,7 +166,9 @@ class AssertsAuction(BasePage):
 
 
     def auction_notification(self):
-
+          # ⬅️ зберігаємо self.min_bid один раз
+        expected_name = self.auction_name()
+        expected_price = f"₴ {self.min_bid}.00"
 
         notification_elements = self.driver.find_elements(By.XPATH,"/html/body/div[2]/main/div[2]/div/div/div/div[4]/table/tbody/tr/td[10]")
         for i, element in enumerate(notification_elements, start=1):
@@ -169,14 +179,13 @@ class AssertsAuction(BasePage):
             #print(Text_Product)
             time.sleep(3)
             product_price, product_name = self.get_product_text_from_modal()
-            expected_name = self.auction_name()
-            expected_price = self.get_min_bid_one()
+
             try:
                 self.get_product_text_from_modal()  # 🔹 викликаємо метод, щоб оновити self.product_notification
 
-                if self.product_notification == self.auction_name():
-                    assert self.product_price == self.get_min_bid_one()
-                    print(f"✅ Збіг знайдено, зупиняємось.{self.product_price} рівне {self.get_min_bid_one()}")
+                if product_name == expected_name:
+                    assert product_price == expected_price,"ціна не співпадає"
+                    print(f"✅ Збіг: {product_price} == {expected_price}")
                     break
                 else:
                     print("🔁 Не збіглось, шукаємо далі.")
