@@ -1,0 +1,25 @@
+
+# Віртуальне середовище
+.venv/
+env/
+venv/
+
+# Файли Python кешу
+__pycache__/
+*.py[cod]
+
+# Конфігураційні файли IDE
+.idea/
+.vscode/
+
+# Файли логів
+*.log
+
+# Системні файли
+.DS_Store
+Thumbs.db
+
+# Файли з даними/тестовими результатами
+allure-results/
+*.csv
+*.xlsx
