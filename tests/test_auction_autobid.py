@@ -7,6 +7,8 @@ from locators.auction_page_locators import AuctionPageLocators
 import pyautogui
 from locators.seller_dashboard_locators import SellerDashboard
 from locators.magento_admin_locators import MagentoAdmin
+
+
 @pytest.mark.regression
 def test_m_auction_autobid(chrome_driver):
 
