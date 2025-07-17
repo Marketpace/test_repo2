@@ -1,7 +1,7 @@
 from selenium.webdriver.common.by import By
 from base.base_page import BasePage
 import time
-
+from applitools.selenium import Eyes, RectangleSize
 
 
 class FooterPage(BasePage):
@@ -56,3 +56,28 @@ class FooterPage(BasePage):
             print(f"🔎 Перехід зі сторінки {page} → {current_url}")
 
             assert current_url == expected_url, f"❌ URL не збігається: {current_url}"
+
+
+
+    def applitools_footer(self, test_name: str, url: str) -> None:
+
+        # Створюємо Applitools Eyes
+        eyes = Eyes()
+        eyes.api_key = 'j18AoFk9hBcYnun6T24cnLhHIDK1fFHJYTpLWqt106Pgk110'
+
+        # Відкриваємо тест
+        eyes.open(
+            driver=self.driver,
+            app_name="Demo App",
+            test_name=test_name,                                    # 👈 тут передається test_name як параметр
+            viewport_size=RectangleSize(800, 600)
+        )
+
+        # Перша сторінка
+        time.sleep(3)
+        self.driver.get(url)
+        eyes.check_window("Головна сторінка")
+
+        # Закриваємо очі (відправка результатів)
+        eyes.close()
+
