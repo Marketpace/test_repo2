@@ -1,15 +1,23 @@
 from selenium.webdriver.common.by import By
-from Base.BasePage import BasePage
-from Pages.HomePageLocators import HomePageLocators
-from Pages.AuctionPageLocators import AuctionPageLocators
+from base.base_page import BasePage
+from locators.home_page_locators import HomePageLocators
+from locators.auction_page_locators import AuctionPageLocators
 from selenium.common.exceptions import NoSuchElementException
-from Pages.PaymentPageLocators import PaymentPageLocators
-from Pages.ProductPageLocators import ProductPageLocators
-from Pages.ShippingPageLocators import ShippingPageLocators
+from locators.payment_page_locators import PaymentPageLocators
+from locators.product_page_locators import ProductPageLocators
+from locators.shipping_page_locators import ShippingPageLocators
 import time
+from pages.footer_page import FooterPage
+
 
 
 class AssertOrderStatus(BasePage):
+
+    def __init__(self, driver, url):
+        super().__init__(driver, url)
+        self.page2 = FooterPage(driver, url)
+
+
     # Локатори
     MY_ACCOUNT_ORDER_STATUS = (By.XPATH, "/html/body/div[3]/main/div[2]/div[1]/div[3]/table/tbody/tr[1]/td[4]")
     MY_ACCOUNT_ORDER_STATUS2 = (By.XPATH, "/html/body/div[3]/main/div[2]/div/div[3]/div[4]/form/div/div/div[2]/button")
@@ -83,21 +91,28 @@ class AssertOrderStatus(BasePage):
 
 
 
-    def test_steps_by_payment(self):
-        self.do_click(HomePageLocators.RecentlyAdded2)
-        #   payment.payment_name()
-        self.do_click(ProductPageLocators.AddToCart)
-        time.sleep(3)
-        self.do_click(ProductPageLocators.MiniCart)
-        self.do_click(ProductPageLocators.ProceedToCheckout)
+    def assert_status(self, locator, expected_text):
+        actual = self.driver.find_element(*locator).text.strip()
+        assert actual == expected_text, f"❌ Статус '{actual}' не відповідає очікуваному '{expected_text}'"
+        print(f"✅ Статус: {actual}")
 
-        self.do_send_keys(ShippingPageLocators.FirstName, "Петро")
-        self.do_send_keys(ShippingPageLocators.MiddleName, "Миколайович")
-        self.do_send_keys(ShippingPageLocators.LastName, "Шевченко")
-        self.do_send_keys(ShippingPageLocators.PhoneNumber, "0931122111")
-        self.do_click(ShippingPageLocators.FromtheOffice)
-        self.do_click(ShippingPageLocators.Next)
-        self.do_click(ShippingPageLocators.RecepientDetailsNext)
+
+
+    def test_steps_by_payment(self):
+        self.do_click(HomePageLocators.RECENTLY_ADDED_SECOND)
+        #   payment.payment_name()
+        self.do_click(ProductPageLocators.ADD_TO_CART)
+        time.sleep(3)
+        self.do_click(ProductPageLocators.MINI_CART)
+        self.do_click(ProductPageLocators.PROCEED_TO_CHECKOUT)
+
+        self.do_send_keys(ShippingPageLocators.FIRST_NAME, "Петро")
+        self.do_send_keys(ShippingPageLocators.MIDDLE_NAME, "Миколайович")
+        self.do_send_keys(ShippingPageLocators.LAST_NAME, "Шевченко")
+        self.do_send_keys(ShippingPageLocators.PHONE_NUMBER, "0931122111")
+        self.do_click(ShippingPageLocators.FROM_THE_OFFICE)
+        self.do_click(ShippingPageLocators.NEXT)
+        self.do_click(ShippingPageLocators.RECEPIENT_DETAILS_NEXT)
         time.sleep(7)
         self.do_click(PaymentPageLocators.CheckboxMonopay)
 
