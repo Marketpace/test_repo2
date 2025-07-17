@@ -11,7 +11,7 @@ from locators.magento_admin_product_locators import MagentoAdminProductLocators
 
 
 
-
+@pytest.mark.product
 def test_create_product(driver):
     product = (
         ProductBuilder()
@@ -30,6 +30,7 @@ def test_create_product(driver):
         .with_ram("5619")
         .with_type_Of_disk_drive("5608")
         .with_ddc("5557")
+        .with_screen_resolution("5580")
         .build()
 
     )
@@ -38,10 +39,7 @@ def test_create_product(driver):
     form = ProductForm(driver,"https://store-stage2.softserveinc.com/magento_admin/")
     form.open()
     form.do_click(MagentoAdminProductLocators.CATALOG)
-    time.sleep(2)
     form.do_click(MagentoAdminProductLocators.PRODUCTS)
-    time.sleep(2)
     form.do_click(MagentoAdminProductLocators.ADD)
-    time.sleep(2)
     form.fill_form(product)
-    time.sleep(15)
+    time.sleep(7)

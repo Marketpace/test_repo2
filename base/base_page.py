@@ -8,25 +8,29 @@ from selenium.webdriver.support.ui import Select
 import configparser
 from Loger_Config.Logger_Configuration import logger
 import os
+from typing import Optional
+from selenium.webdriver.remote.webdriver import WebDriver
 
 
 
 class BasePage:
 
-        def __init__(self, driver, url=None, implicit_wait=5):
-            if url is None:
-                print("урл Ноне")
+        def __init__(self, driver: WebDriver, url: Optional[str] = None, implicit_wait=5) -> None:
+            self.driver = driver
+            self.driver.implicitly_wait(implicit_wait)
+
+            if url is None:  # Якщо URL не передано
+                # Читання конфігураційного файлу
                 self.config = configparser.ConfigParser()
                 self.config.read('C:/Users/hbilo/Desktop/P/pythonProject1/Config/config.ini')
-                country = os.getenv("COUNTRY", "ua")  # За замовчуванням беремо 'ua', якщо COUNTRY не задано
-                self.url = self.config['urls'][country]  # Отримуємо URL з конфігурації
-            else:
-                print("батьківський конструктор")
-                self.driver = driver
-                self.url = url if url else "https://google.com"  # Якщо URL не передано, використовуємо значення за замовчуванням
-                self.driver.implicitly_wait(implicit_wait)
+                country = os.getenv("COUNTRY", "us")  # Якщо COUNTRY не задано, використовуємо 'ua'
+                self.url = self.config['urls'][country]  # Видаляємо зайві пробіли та лапки
 
-        def open(self):
+            else:
+                print("URL передано явно")
+                self.url = url  # Якщо URL передано, використовуємо його
+
+        def open(self) -> None:
             self.driver.get(self.url)  # Відкриваємо сайт з отриманим URL
             print(f"Opening {self.url}")  # Лог для перевірки
 
@@ -167,13 +171,16 @@ class BasePage:
 #        def do_click(self, locator, timeout=5):
 #                WebDriverWait(self.driver, 10).until(EC.presence_of_element_located(locator)).click()
 
-def test_debug():
-    driver = webdriver.Chrome()
-    driver.get("https://google.com")
-    search = driver.find_element(By.NAME, "q")  # ← тут breakpoint
-    search.send_keys("debug")
-    driver.quit()
 
-if __name__ == "__main__":
-    test_debug()
+
+
+# def test_debug():
+#     driver = webdriver.Chrome()
+#     driver.get("https://google.com")
+#     search = driver.find_element(By.NAME, "q")  # ← тут breakpoint
+#     search.send_keys("debug")
+#     driver.quit()
+#
+# if __name__ == "__main__":
+#     test_debug()
 

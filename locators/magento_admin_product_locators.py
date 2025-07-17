@@ -5,10 +5,17 @@ from base.base_page import BasePage
 
 
 class MagentoAdminProductLocators:
-    def __init__(self, driver):
-        super().__init__(driver)
 
-        self.Logo = (By.CSS_SELECTOR, "#html-body > div.page-wrapper > header > div.header.content > a > img")
+
+
+
+    # не бачить локатори звідси , тому вони на сторінці паттерну
+    CATEGORY_MAP = {
+        "Electronics": (By.XPATH,"/html/body/div[2]/main/div[2]/div/div/div/div[2]/div[1]/div/fieldset/fieldset[3]/div/div[1]/div[2]/div/div[2]/ul/li/ul/li[3]/div/div"),
+        "Desktop": (By.XPATH,"/html/body/div[2]/main/div[2]/div/div/div/div[2]/div[1]/div/fieldset/fieldset[3]/div/div[1]/div[2]/div/div[2]/ul/li/ul/li[3]/ul/li[1]/div/label"),
+        "Phones": (By.XPATH, "//label[normalize-space(text())='Phones']/preceding-sibling::input"),
+    }
+
 
 
     CATALOG = (By.XPATH, "/html/body/div[2]/nav/ul/li[4]/a")
@@ -30,5 +37,12 @@ class MagentoAdminProductLocators:
     RAM = (By.NAME, "product[ram]")
     TYPE_OF_DISK_DRIVE = (By.NAME, "product[type_of_disk_drive]")
     DDC = (By.NAME, "product[disk_drive_capacity]")
+    SCREEN_RESOLUTION = (By.NAME, "product[screen_resolution]")
+    PANEL_TYPE = (By.NAME, "product[panel_type]")
+    INTERFACES =(By.NAME,"product[monitor_interfaces]")
+
+
+#<option data-title="Display Port" value="5635">Display Port</option>
+#
 
 

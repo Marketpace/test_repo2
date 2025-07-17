@@ -34,7 +34,7 @@ class ProductForm:
         self.release_date.send_keys(date)
 
 
-         в тесті
+         #в тесті
 def test_create_product(driver):
     page = ProductForm(driver)
 

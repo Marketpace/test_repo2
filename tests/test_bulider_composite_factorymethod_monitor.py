@@ -12,7 +12,7 @@ from locators.magento_admin_product_locators import MagentoAdminProductLocators
 
 
 
-
+@pytest.mark.product
 def test_create_product(driver):
     product = (
         ProductBuilder()
@@ -24,13 +24,12 @@ def test_create_product(driver):
         .with_category("Electronics", "Monitors")
         .with_legal_entity("2")
         .with_location("30")
-        .with_attribute_set("Monitor")
+        .with_attribute_set("Monitors")
         .with_brand("5536")
         .with_model("TEST")
-        .with_processor("ARM")
-        .with_ram("5619")
-        .with_type_Of_disk_drive("5608")
-        .with_ddc("5557")
+        .with_panel_type("5625")
+        .with_screen_resolution("5580")
+        .with_interfaces("HDMI")
         .build()
 
     )
@@ -38,10 +37,7 @@ def test_create_product(driver):
     form = PageFactory.get_page("product_form", driver)              # - це page factory
     form.open()
     form.do_click(MagentoAdminProductLocators.CATALOG)
-    time.sleep(2)
     form.do_click(MagentoAdminProductLocators.PRODUCTS)
-    time.sleep(2)
     form.do_click(MagentoAdminProductLocators.ADD)
-    time.sleep(2)
     form.fill_form(product)
     time.sleep(5)
