@@ -7,10 +7,10 @@ from selenium.webdriver.support import expected_conditions as EC
 from datetime import datetime
 from pages.payment_page import AssertOrderStatus
 import time
-from locators.FiltersSellerDashboardOrdersPageLocators import FiltersSellerDashboardOrdersPageLocators
+from locators.filter_locators import FiltersSellerDashboardOrdersPageLocators
 from locators.home_page_locators import HomePageLocators
 import random
-
+from locators.seller_dashboard_locators import SellerDashboard
 
 
 
@@ -51,7 +51,7 @@ class OrderFiltersPage(BasePage):
 
         # === КРОК 4: Клік по кнопці "Apply Filters" (опціонально)
         try:
-            self.driver.find_element(By.CSS_SELECTOR, "button[title='Apply Filters']").click()
+            self.driver.find_element(By.CSS_SELECTOR, "/html/body/div[4]/main/div[2]/div/div/div[2]/div[1]/div[5]/div/div/button[2]']").click()
         except:
             pass
 
@@ -76,6 +76,12 @@ class OrderFiltersPage(BasePage):
             raise AssertionError("\n".join(errors))
 
         print(f"✅ Успішно! Усі непорожні значення містять: '{selected_text}'")
+
+        time.sleep(2)
+        self.do_click(SellerDashboard.CLOSE)
+        time.sleep(3)
+        self.do_click(SellerDashboard.SELLER_DASHBOARD_ORDERS_FILTER_BUTTON)
+
 
 
 
