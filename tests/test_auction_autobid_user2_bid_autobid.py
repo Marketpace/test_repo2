@@ -7,7 +7,7 @@ import pyautogui
 from locators.seller_dashboard_locators import SellerDashboard
 from locators.magento_admin_locators import MagentoAdmin
 
-
+@pytest.mark.auction
 @pytest.mark.regression
 def test_m_auction_autobid_user2_bid_autobid(chrome_driver, chrome_driver2):
     auction = AssertsAuction(chrome_driver, "https://store-stage2.softserveinc.com/en_UA/customer/external/login")
@@ -23,6 +23,7 @@ def test_m_auction_autobid_user2_bid_autobid(chrome_driver, chrome_driver2):
     auction.wait(AuctionPageLocators.TIME_AUCTION)
     auction.auction_name()
     auction.do_click(AuctionPageLocators.AUTOBID)
+    auction.get_curr_bid_one()
     auction.get_min_bid_one()
     auction.do_click(AuctionPageLocators.PLACE_BID)
     auction.do_click(AuctionPageLocators.CONFIRM)
@@ -54,6 +55,8 @@ def test_m_auction_autobid_user2_bid_autobid(chrome_driver, chrome_driver2):
     auction2.open()
     auction2.do_click(HomePageLocators.RECENTLY_ADDED_SECOND)
     auction2.wait(AuctionPageLocators.TIME_AUCTION)
+
+    auction2.get_curr_bid_one()
     auction2.get_min_bid_one()
     auction2.do_click(AuctionPageLocators.PLACE_BID)
     auction2.do_click(AuctionPageLocators.CONFIRM)
@@ -78,7 +81,7 @@ def test_m_auction_autobid_user2_bid_autobid(chrome_driver, chrome_driver2):
     auction2.switch_to_tab(-1)
     auction2.do_click(MagentoAdmin.STORES_ADMIN)
     auction2.do_click(MagentoAdmin.EMAIL_LOG_ADMIN)
-    auction2.auction_notification("min")
+    auction2.auction_notification("curr")
     pyautogui.hotkey("alt", "tab")
 
     auction.switch_to_tab(0)
