@@ -89,7 +89,7 @@ class WebDriver(ChromiumDriver):
             keep_alive=keep_alive,
         )
 
-WebDriver.get("https://google.com")  # - так не підійде бо треба спочатку створити класс
+#WebDriver.get("https://google.com")  # - так не підійде бо треба спочатку створити класс
 
 driver = WebDriver()
 driver.get("https://google.com")
