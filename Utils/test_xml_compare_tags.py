@@ -36,3 +36,4 @@ def test_xml_structure_matches_template(test_file):
         errors.append(f"⚠️ Зайві теги: {sorted(extra_tags)}")
 
     assert not errors, "\n".join(errors)
+
