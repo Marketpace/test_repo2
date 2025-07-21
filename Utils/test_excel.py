@@ -11,7 +11,7 @@ def test_assert_excel():
     df = read_excel_file("C:/Users/hbilo/Downloads/Sales2.xlsx")
 
     # Список обов’язкових полів
-    required_fields = ["Inv", "SUM_USD", "Email", "ИДОперации"]
+    required_fields = ["Inv", "SUM_USD", "EMAIL", "ИДОперации"]
 
 
     # Перевіряємо, чи є пропущені значення у цих стовпцях
@@ -20,7 +20,7 @@ def test_assert_excel():
 
 
     email_pattern = r"^[\w\.-]+@[\w\.-]+\.\w+$"
-    for email in df["Email"]:
+    for email in df["EMAIL"]:
         assert re.match(email_pattern, str(email)), f"❌ Некоректний email: {email}"
 
     print("✅ Усі перевірки пройдено успішно!")

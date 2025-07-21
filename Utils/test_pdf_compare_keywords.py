@@ -4,7 +4,7 @@ from pathlib import Path
 
 def test_pdf_contains_required_keywords():
     file_path = Path("C:/Users/hbilo/Desktop/P/pythonProject1/Utils/expected/invoice_bg_sample.pdf")
-    keywords_path = Path("C:/Users/hbilo/Desktop/P/pythonProject1/Utils/expected/invoice_bg.txt")
+    keywords_path = Path("C:/Users/hbilo/Desktop/P/pythonProject1/Utils/expected/invoice_bg_keywords.txt")
 
     expected_keywords = keywords_path.read_text(encoding="utf-8").splitlines()
 
