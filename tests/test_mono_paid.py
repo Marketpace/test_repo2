@@ -2,12 +2,12 @@ import time
 import pytest
 from selenium.webdriver.common.by import By
 
-import Base.BasePage
-from Pages.HomePageLocators import HomePageLocators
-from Functions.AssertOrderStatus import AssertOrderStatus
-from Pages.PaymentPageLocators import PaymentPageLocators
-from Pages.ProductPageLocators import ProductPageLocators
-from Pages.ShippingPageLocators import ShippingPageLocators
+import base.base_page
+from locators.home_page_locators import HomePageLocators
+from pages.payment_page import AssertOrderStatus
+from locators.payment_page_locators import PaymentPageLocators
+from locators.product_page_locators import ProductPageLocators
+from locators.shipping_page_locators import ShippingPageLocators
 
 
 
@@ -30,8 +30,8 @@ def test_m_mono_paid(chrome_driver):
 #    payment.do_click(MonoPaymentPage.Ok)
 #    payment.do_click(MonoPaymentPage.Continue)
 
-    payment.do_click(HomePageLocators.Arrow)
-    payment.do_click(HomePageLocators.MyAccount)
+    payment.do_click(HomePageLocators.ARROW)
+    payment.do_click(HomePageLocators.MYACCOUNT)
     payment.do_click(AssertOrderStatus.MY_ORDERS)
     time.sleep(3)
     payment.mono_paid_assert()
