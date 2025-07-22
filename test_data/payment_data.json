@@ -1,0 +1,38 @@
+
+{
+  "first_name": "Petro",
+  "middle_name": "Kristof",
+  "last_name": "Waltz",
+  "street": "polska vul.",
+  "city": "Wroclaw",
+  "zip": "12-457",
+  "phone": "0931122111"
+
+}
+,
+{
+  "first_name": "Petro",
+  "middle_name": "Kristof",
+  "last_name": "Waltz",
+  "street": "polska vul.",
+  "city": "Wroclaw",
+  "zip": "12-457",
+  "phone": "0931122111"
+}
+,
+
+{
+  "first_name": "Петро",
+  "middle_name": "Миколайович",
+  "last_name": "Шевченко",
+  "phone":"0931122111"
+
+}
+,
+
+{
+  "cart_number": "4111111111111111",
+  "card_date": "1227",
+  "cvv": "789"
+}
+
