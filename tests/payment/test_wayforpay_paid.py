@@ -28,20 +28,27 @@ def test_m_mono_paid(chrome_driver):
     payment.do_click(HomePageLocators.RECENTLY_ADDED_SECOND)
     #   payment.payment_name()
     payment.do_click(ProductPageLocators.ADD_TO_CART)
+    time.sleep(8)
     payment.do_click(ProductPageLocators.MINI_CART)
     payment.do_click(ProductPageLocators.PROCEED_TO_CHECKOUT)
 
     time.sleep(3)
     payment.fill_shipping_details(data, "UA")
 
+
+    # вейфорпей не хоче відкриватись з селф пікап
+
     payment.do_click(ShippingPageLocators.FROM_THE_OFFICE)
+    time.sleep(15)
     payment.do_click(ShippingPageLocators.NEXT)
     payment.do_click(ShippingPageLocators.RECEPIENT_DETAILS_NEXT)
     payment.do_click(PaymentPageLocators.CHECKBOX_WAYFORPAY)
-    payment.do_click(PaymentPageLocators.PlaceOrder)
+    payment.do_click(PaymentPageLocators.PlaceOrder4)
+    time.sleep(10)
 
-    payment.fill_wayforpay_payment(data_wayforpay)
+    payment.fill_payment("wayforpay",data_wayforpay)
 
+    time.sleep(3)
     payment.do_click(MonoPaymentPage.WAYFORPAY_SUBMIT)
     time.sleep(15)
 
