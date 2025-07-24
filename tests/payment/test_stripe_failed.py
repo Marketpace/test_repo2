@@ -37,7 +37,7 @@ def test_m_stripe_failed(chrome_driver):
     payment.do_click(PaymentPageLocators.PlaceOrder2)
     time.sleep(50)
     payment.do_click(MonoPaymentPage.STRIPE_CARD)
-    payment.fill_stripe_payment(data_stripe)
+    payment.fill_payment("stripe",data_stripe)
     # payment.do_send_keys(MonoPaymentPage.STRIPE_CART_NUMBER, "4000000000000127", 5)
     # payment.do_send_keys(MonoPaymentPage.STRIPE_DATE, "1227", 5)
     # payment.do_send_keys(MonoPaymentPage.STRIPE_CVV, "789", 5)

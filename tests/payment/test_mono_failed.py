@@ -13,6 +13,7 @@ from Utils.json_reader import load_json
 
 def test_m_mono_failed(chrome_driver):
     data = load_json("shipping_data_ukraine.json")
+    data_mono = load_json("payment_data_monopay.json")
 
     payment = AssertOrderStatus(chrome_driver, "https://store-stage2.softserveinc.com")
     payment.open()
@@ -32,9 +33,7 @@ def test_m_mono_failed(chrome_driver):
     payment.do_click(PaymentPageLocators.CheckboxMonopay)
     payment.do_click(PaymentPageLocators.PlaceOrder)
 
-    payment.do_send_keys(MonoPaymentPage.CartN, "4111111111111111", 5)
-    payment.do_send_keys(MonoPaymentPage.Date, "1227", 5)
-    payment.do_send_keys(MonoPaymentPage.CVV, "789", 5)
+    payment.fill_payment("mono",data_mono)
     payment.do_click(MonoPaymentPage.Submit)
     payment.do_click(MonoPaymentPage.Cancel)
     payment.do_click(MonoPaymentPage.CONTINUE)

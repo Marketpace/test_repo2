@@ -37,7 +37,7 @@ def test_m_stripe_failed_paid(chrome_driver):
     payment.do_click(PaymentPageLocators.PlaceOrder2)
     time.sleep(50)
     payment.do_click(MonoPaymentPage.STRIPE_CARD)
-    payment.fill_stripe_payment(data_stripe)
+    payment.fill_payment("stripe",data_stripe)
 
     payment.do_click(MonoPaymentPage.STRIPE_SUBMIT)
     payment.open_new_tab("https://store-stage2.softserveinc.com/en_PL/")
@@ -52,7 +52,7 @@ def test_m_stripe_failed_paid(chrome_driver):
 
     time.sleep(50)
     payment.do_click(MonoPaymentPage.STRIPE_CARD)
-    payment.fill_stripe_payment(data_stripe)
+    payment.fill_payment("stripe",data_stripe)
     payment.do_click(MonoPaymentPage.STRIPE_SUBMIT)
     time.sleep(5)
 
