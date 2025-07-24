@@ -8,8 +8,8 @@ from locators.product_page_locators import ProductPageLocators
 from locators.shipping_page_locators import ShippingPageLocators
 import time
 from pages.footer_page import FooterPage
-
-
+from locators.mono_payment_page import MonoPaymentPage
+from typing import Tuple
 
 class AssertOrderStatus(BasePage):
 
@@ -91,21 +91,82 @@ class AssertOrderStatus(BasePage):
 
 
 
-    def assert_status(self, locator, expected_text):
+
+
+    def assert_status(self, locator: Tuple[str, str], expected_text: str) -> None:
         actual = self.driver.find_element(*locator).text.strip()
         assert actual == expected_text, f"❌ Статус '{actual}' не відповідає очікуваному '{expected_text}'"
         print(f"✅ Статус: {actual}")
 
 
 
-    def test_steps_by_payment(self):
+
+
+
+    def fill_shipping_details(self, data: dict, country: str) -> None:
+        country_fields = {
+            "UA": ["first_name", "middle_name", "last_name", "phone"],
+            "PL": ["first_name", "last_name", "street", "city", "zip", "phone"],
+            "BG": ["first_name", "last_name", "street", "city", "zip", "phone", "pin"]
+        }
+
+        fields = {
+            "first_name": ShippingPageLocators.FIRST_NAME,
+            "middle_name": ShippingPageLocators.MIDDLE_NAME,
+            "last_name": ShippingPageLocators.LAST_NAME,
+            "street": ShippingPageLocators.STREET,
+            "city": ShippingPageLocators.CITY,
+            "zip": ShippingPageLocators.ZIP,
+            "phone": ShippingPageLocators.PHONE_NUMBER,
+            "pin": ShippingPageLocators.PIN_BG
+        }
+
+        for name in country_fields[country]:
+            self.do_send_keys(fields[name], data.get(name, ""))
+
+
+
+    def fill_mono_payment(self, data:dict) -> None:
+        self.do_send_keys(MonoPaymentPage.CartN, data["cart_number"])
+        self.do_send_keys(MonoPaymentPage.Date, data["card_date"])
+        self.do_send_keys(MonoPaymentPage.CVV, data["cvv"])
+
+
+    def fill_stripe_payment(self, data:dict) -> None:
+        self.do_send_keys(MonoPaymentPage.STRIPE_CART_NUMBER, data["cart_number"])
+        self.do_send_keys(MonoPaymentPage.STRIPE_DATE, data["card_date"])
+        self.do_send_keys(MonoPaymentPage.STRIPE_CVV, data["cvv"])
+        self.do_send_keys(MonoPaymentPage.STRIPE_CARDHOLDER_NAME, data["cardholder"])
+
+
+    def fill_wayforpay_payment(self, data:dict) -> None:
+        self.do_send_keys(MonoPaymentPage.WAYFORPAY_DATE, data["card_date"])
+        self.do_send_keys(MonoPaymentPage.WAYFORPAY_CVV, data["cvv"])
+
+
+
+
+    def fill_shipping_details_old(self, first_name, middle_name, last_name, street, city, zip, phone) -> None:
+        self.do_send_keys(ShippingPageLocators.FIRST_NAME, first_name)
+        self.do_send_keys(ShippingPageLocators.MIDDLE_NAME, middle_name)
+        self.do_send_keys(ShippingPageLocators.LAST_NAME, last_name)
+        self.do_send_keys(ShippingPageLocators.STREET, street)
+        self.do_send_keys(ShippingPageLocators.CITY, city)
+        self.do_send_keys(ShippingPageLocators.ZIP, zip)
+        self.do_send_keys(ShippingPageLocators.PHONE_NUMBER, phone)
+
+
+
+
+
+
+    def test_steps_by_payment(self) -> None:
         self.do_click(HomePageLocators.RECENTLY_ADDED_SECOND)
         #   payment.payment_name()
         self.do_click(ProductPageLocators.ADD_TO_CART)
         time.sleep(3)
         self.do_click(ProductPageLocators.MINI_CART)
         self.do_click(ProductPageLocators.PROCEED_TO_CHECKOUT)
-
         self.do_send_keys(ShippingPageLocators.FIRST_NAME, "Петро")
         self.do_send_keys(ShippingPageLocators.MIDDLE_NAME, "Миколайович")
         self.do_send_keys(ShippingPageLocators.LAST_NAME, "Шевченко")
@@ -156,3 +217,4 @@ class AssertOrderStatus(BasePage):
             print(f"⚠️ Повідомлення {i}: {msg}")
 
         return visible_messages
+
