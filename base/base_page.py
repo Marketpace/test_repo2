@@ -23,7 +23,8 @@ class BasePage:
                 # Читання конфігураційного файлу
                 self.config = configparser.ConfigParser()
                 self.config.read('C:/Users/hbilo/Desktop/P/pythonProject1/Config/config.ini')
-                country = os.getenv("COUNTRY", "us")  # Якщо COUNTRY не задано, використовуємо 'ua'
+                country = os.getenv("COUNTRY", "ua")                              # Якщо COUNTRY не задано, використовуємо 'ua',      з пейдж лоадера
+                #country = get_country()  # ось тут
                 self.url = self.config['urls'][country]  # Видаляємо зайві пробіли та лапки
 
             else:
@@ -55,7 +56,7 @@ class BasePage:
 
 
         def do_click(self, locator, timeout=10):                    #на кожному блоці важливі відступи try - except , бо я кщо на одному рівні то прицює незалежно одни від одного
-#            for locator in locators:
+            for locator in locators:
             time.sleep(1)
             print("до кліку")
             try:
@@ -85,6 +86,14 @@ class BasePage:
                     except TimeoutException:
                         logger.error(f"🟠 Час очікування вичерпано для видимості елемента {locator}. Не вдалося клікнути.")
             time.sleep(1)
+
+
+
+
+
+
+
+
 
         def open_new_tab(self, url):
                 self.driver.execute_script(f"window.open('{url}')")  # Відкриваємо друге вікно браузера
