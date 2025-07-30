@@ -1,0 +1,45 @@
+import time
+import pytest
+from selenium.webdriver.common.by import By
+from locators.home_page_locators import HomePageLocators
+from pages.auction_page import AssertsAuction
+from locators.auction_page_locators import AuctionPageLocators
+from locators.seller_dashboard_locators import SellerDashboard
+from locators.magento_admin_locators import MagentoAdmin
+
+
+@pytest.mark.auction
+@pytest.mark.regression      # Цей тест входить у групу regression
+@pytest.mark.smoke           # І водночас у групу smoke
+@pytest.mark.order(1)        # Має виконуватись першим
+
+
+
+def test_m_auction_buy_now(chrome_driver):
+
+    test_driver = chrome_driver
+
+    auction = AssertsAuction(test_driver, "https://store-stage2.softserveinc.com")
+    auction.open()
+    time.sleep(3)
+
+    # auction.do_click(HomePageLocators.RECENTLY_ADDED_SECOND)
+    # auction.wait(AuctionPageLocators.TIME_AUCTION)
+    # auction.auction_name()
+    # auction.get_min_bid_one()
+    # auction.do_click(AuctionPageLocators.BUY_NOW)
+    # auction.do_click(AuctionPageLocators.CONFIRM)
+    # auction.wait(AuctionPageLocators.TIME_AUCTION)
+    # auction.msg_auctions_bid("success")
+    # auction.do_click(AuctionPageLocators.AUCTION_DETAILS_TAB)
+    auction.do_click(HomePageLocators.SELLER_DASHBOARD_LINK)
+    auction.do_click(SellerDashboard.SELLER_DASHBOARD_AUCTION)
+    time.sleep(3)
+    auction.do_click(SellerDashboard.SELLER_DASHBOARD_AUCTION_LIST)
+    time.sleep(3)
+    auction.auction_buy_now_assert("Auction Time End")
+    auction.do_click(SellerDashboard.PRODUCTS)
+    time.sleep(3)
+    auction.do_click(SellerDashboard.MY_PRODUCT_LIST)
+    time.sleep(3)
+    auction.auction_buy_now_assert("Search")
