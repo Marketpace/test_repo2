@@ -10,7 +10,7 @@ from Loger_Config.Logger_Configuration import logger
 import os
 from typing import Optional
 from selenium.webdriver.remote.webdriver import WebDriver
-
+import allure
 
 
 class BasePage:
@@ -33,9 +33,9 @@ class BasePage:
 
         def open(self) -> None:
             self.driver.get(self.url)  # Відкриваємо сайт з отриманим URL
-            print(f"Opening {self.url}")  # Лог для перевірки
+            logger.info(f"🌐 Відкрито сторінку: {self.url}")  # Лог для перевірки
 
-        def find(self, locator):
+        def find3(self, locator):
             """Пошук елемента за локатором"""
             return self.driver.find_element(*locator)
 
@@ -53,17 +53,27 @@ class BasePage:
             return element
 
 
+        def find(self, locator, timeout=10):
+            """Очікує появу елемента та повертає його."""
+            return WebDriverWait(self.driver, timeout).until(
+                EC.visibility_of_element_located(locator)
+            )
 
 
+
+
+        @allure.step("Клік по елементу {locator}")
         def do_click(self, locator, timeout=10):                    #на кожному блоці важливі відступи try - except , бо я кщо на одному рівні то прицює незалежно одни від одного
-            for locator in locators:
-            time.sleep(1)
+#            for locator in locators:
+
+            #time.sleep(1)
+
             print("до кліку")
             try:
                 logger.debug(f"🔍Перевірка на клікабельність елемента: {locator} з таймаутом {timeout} секунд.")
                 WebDriverWait(self.driver, timeout).until(EC.element_to_be_clickable(locator)).click()
                 logger.info(f"✅ Успішно клікнули по локатору: {locator} (element_to_be_clickable)")
-                time.sleep(2)
+                #time.sleep(2)
                 return
             except TimeoutException:
                 logger.warning(f"⏳ Час очікування вичерпано для клікабельності елемента {locator}. Пробуємо другий метод.")
@@ -72,7 +82,7 @@ class BasePage:
                 try:
                     WebDriverWait(self.driver, timeout).until(EC.visibility_of_element_located(locator)).click()
                     logger.info(f"✅ Успішно клікнули по локатору: {locator} (visibility_of_element_located)")
-                    time.sleep(2)
+                    #time.sleep(2)
                     return
                 except TimeoutException:
                     logger.warning(f"⏳ Час очікування вичерпано для видимості елемента {locator}.  Пробуємо третій метод.")
@@ -81,14 +91,14 @@ class BasePage:
                     try:
                         WebDriverWait(self.driver, timeout).until(EC.presence_of_element_located(locator)).click()
                         logger.info(f"✅ Успішно клікнули по локатору: {locator} (presence_of_element_located)")
-                        time.sleep(2)
+                        #time.sleep(2)
                         return
                     except TimeoutException:
                         logger.error(f"🟠 Час очікування вичерпано для видимості елемента {locator}. Не вдалося клікнути.")
-            time.sleep(1)
+                        self.driver.save_screenshot("screenshots/error_click.png")
+                        logger.error("📸 Скріншот збережено: screenshots/error_click.png")
 
-
-
+            #time.sleep(1)
 
 
 
@@ -101,8 +111,91 @@ class BasePage:
                 self.driver.switch_to.window(handles[1])
 
 
+
+
+
+        def highlight_element(self, element):
+            """Підсвічує елемент жовтим кольором."""
+            self.driver.execute_script("arguments[0].style.border='3px solid yellow'", element)
+
+
+        def do_click1(self, locator_or_list, timeout=10):
+            """
+            Якщо переданий tuple — клікає по ньому з 3-ма стратегіями.
+            Якщо переданий list — перебирає всі локатори, кожен перевіряє з 3-ма стратегіями.
+            """
+
+            # Якщо передано один локатор (tuple) — робимо список з одного елемента
+            locators = locator_or_list if isinstance(locator_or_list, list) else [locator_or_list]
+
+            for locator in locators:
+                print("До кліку")
+                try:
+                    logger.debug(f"🔍Перевірка на клікабельність елемента: {locator} з таймаутом {timeout} секунд.")
+                    # 1️⃣ Перевірка клікабельності
+                    el = WebDriverWait(self.driver, timeout).until(EC.element_to_be_clickable(locator))
+                    self.highlight_element(el)
+                    el.click()
+                    logger.info(f"✅ Успішно клікнули по локатору: {locator} (element_to_be_clickable)")
+                    #time.sleep(1)
+                    return
+                except TimeoutException:
+                    logger.warning(f"⏳ Час очікування вичерпано для клікабельності елемента {locator}. Пробуємо другий метод.")
+
+                    try:
+                        # 2️⃣ Перевірка видимості
+                        el = WebDriverWait(self.driver, timeout).until(EC.element_to_be_clickable(locator))
+                        self.highlight_element(el)
+                        el.click()
+                        print(f"✅ Клік по локатору: {locator} (visible)")
+                        #time.sleep(1)
+                        return
+                    except TimeoutException:
+                        print(f"⚠️ {locator} не видимий, пробуємо presence...")
+
+                        try:
+                            # 3️⃣ Перевірка присутності
+                            el = WebDriverWait(self.driver, timeout).until(EC.element_to_be_clickable(locator))
+                            self.highlight_element(el)
+                            el.click()
+                            print(f"✅ Клік по локатору: {locator} (presence)")
+                            #time.sleep(1)
+                            return
+                        except TimeoutException:
+                            print(f"❌ {locator} не спрацював, пробуємо наступний локатор...")
+
+                    print("🛑 Жоден з локаторів не спрацював")
+            #time.sleep(1)
+
+
+
+
+
+
+        def wait_for_spinner_to_disappear(self, spinner_locator, timeout=10):
+            """
+            Чекає, поки переданий локатор спінера зникне зі сторінки.
+            spinner_locator — tuple, наприклад (By.CSS_SELECTOR, ".loading-mask")
+            """
+            try:
+                WebDriverWait(self.driver, timeout).until(
+                    EC.invisibility_of_element_located(spinner_locator)
+                )
+                logger.info(f"✅ Спінер {spinner_locator} зник")
+            except TimeoutException:
+                logger.warning(f"⚠️ Спінер {spinner_locator} не зник вчасно")
+
+
+
+
+
+
         def switch_to_tab(self, index):
                 self.driver.switch_to.window(self.driver.window_handles[index])
+                logger.info(f"🔄 Перехід на вкладку з індексом {index}")
+
+
+
 
 
 
@@ -113,44 +206,38 @@ class BasePage:
         def do_send_keys(self, locator, value, timeout=5):
 #               self.wait_for_page_load()
                 element = WebDriverWait(self.driver, 10).until(EC.element_to_be_clickable(locator))
+                #self.highlight_element(element)
                 element.clear()
                 element.send_keys(value)
-                time.sleep(2)
+                logger.info(f"⌨️ Введено значення '{value}' у поле {locator}")
+                #time.sleep(2)
 
 
         def do_select(self, locator, value):
             select_element = self.driver.find_element(*locator)
             Select(select_element).select_by_value(value)
-
-
-
-        def wait_for_loader_to_disappear(driver, timeout=10):
-            try:
-                WebDriverWait(driver, timeout).until(
-                    EC.invisibility_of_element_located((By.ID, "loader"))
-                )
-            except:
-                print("⚠️ Лоадер не зник за відведений час")
-                raise
-
+            logger.info(f"📌 Обрано значення '{value}' у селекті {locator}")
 
 
 
         def wait(self, locator, timeout=5):
             try:
                 WebDriverWait(self.driver, timeout).until(EC.element_to_be_clickable(locator))
+                logger.info(f"✅ Елемент {locator} став клікабельним")
             except TimeoutException:
-                print(f"⏳ Час очікування вичерпано для клікабельності елемента {locator}. Пробуємо другий метод.")
+                logger.warning(f"⚠️ Час очікування вичерпано для клікабельності {locator}. Пробуємо інші стратегії...")
 
                 try:
                     WebDriverWait(self.driver, timeout).until(EC.presence_of_element_located(locator))
+                    logger.info(f"✅ Елемент {locator} з'явився в DOM")
                 except TimeoutException:
-                    print(f"⏳ Час очікування вичерпано для видимості елемента {locator}. Пробуємо третій метод.")
+                    logger.warning(f"⏳ Час очікування вичерпано для видимості елемента {locator}. Пробуємо третій метод.")
 
                     try:
                         WebDriverWait(self.driver, timeout).until(EC.visibility_of_element_located(locator))
+                        logger.info(f"✅ Елемент {locator} став видимим")
                     except TimeoutException:
-                        print(f"⏳ Час очікування вичерпано для видимості елемента {locator}. Не вдалося клікнути.")
+                        logger.error(f"⏳ Час очікування вичерпано для видимості елемента {locator}. Не вдалося клікнути.")
             time.sleep(2)
 
 
