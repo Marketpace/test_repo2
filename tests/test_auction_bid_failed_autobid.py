@@ -5,39 +5,73 @@ from locators.home_page_locators import HomePageLocators
 from pages.auction_page import AssertsAuction
 from locators.auction_page_locators import AuctionPageLocators
 from locators.seller_dashboard_locators import SellerDashboard
+import allure
 
 
 
+@allure.epic("Auction Process")
+@allure.feature("Auction")
+@allure.story("Ставлення ставок")
+@allure.severity(allure.severity_level.BLOCKER)
+@allure.label("owner", "Grisha")
+@allure.tag("regression", "auction")
+@allure.description("Тест перевіряє ставлення ставок")
+
+
+@pytest.mark.auction
 @pytest.mark.smoke
-def test_m_auction_bid_failed_autobid(driver):
+@pytest.mark.order(13)
+def test_m_auction_bid_failed_autobid(driver_incognito):
 
-    auction = AssertsAuction(driver, "https://store-stage2.softserveinc.com")
-    auction.open()
-    time.sleep(3)
+    with allure.step("Відкривання браузера"):
 
-    auction.do_click(HomePageLocators.RECENTLY_ADDED_SECOND)
-    auction.wait(AuctionPageLocators.TIME_AUCTION)
-    auction.auction_name()
-    auction.get_min_bid_one()
-    auction.do_click(AuctionPageLocators.PLACE_BID)
-    auction.do_click(AuctionPageLocators.CONFIRM)
-    auction.wait(AuctionPageLocators.TIME_AUCTION)
-    auction.msg_auctions_bid("success")
-    auction.do_click(AuctionPageLocators.AUCTION_DETAILS_TAB)
-    auction.assert_auctions()
-    auction.open_new_tab("https://store-stage2.softserveinc.com")
+        auction = AssertsAuction(driver_incognito, "https://store-stage2.softserveinc.com/en_UA/customer/external/login")
+        auction.open()
+        time.sleep(3)
+        auction.do_send_keys(HomePageLocators.EMAIL, "6737@ukr.net")
+        auction.do_send_keys(HomePageLocators.PASSWORD_EX, "Password1")
+        auction.do_click(HomePageLocators.SIGN_IN)
 
-    auction.do_click(HomePageLocators.ARROW)
-    auction.do_click(HomePageLocators.MYACCOUNT)
-    auction.do_click(AuctionPageLocators.MY_ACCOUNT_AUCTION_BID_DETAILS)
-    auction.auction_bid_my_account()
+    with allure.step("робимо ставку"):
+        auction.do_click(HomePageLocators.RECENTLY_ADDED_SECOND)
+        auction.wait(AuctionPageLocators.TIME_AUCTION)
+        auction.get_curr_bid_one()
+        auction.do_send_keys(AuctionPageLocators.BID_INPUT_LOCATOR, auction.get_curr_bid_one())
+        auction.do_click(AuctionPageLocators.PLACE_BID)
+        auction.do_click(AuctionPageLocators.CONFIRM)
+        auction.wait(AuctionPageLocators.TIME_AUCTION)
 
-    auction.open_new_tab("https://store-stage2.softserveinc.com")
-    auction.switch_to_tab(-1)                                         #на останню відкриту
-    auction.do_click(HomePageLocators.SELLER_DASHBOARD_LINK)
-    auction.do_click(SellerDashboard.SELLER_DASHBOARD_AUCTION)
-    auction.do_click(SellerDashboard.SELLER_DASHBOARD_AUCTION_LIST)
-#   auction.do_click(HomePageLocators.SELLER_DASHBOARD_AUCTION_VIEW)
-    auction.do_click(AssertsAuction.auction_edit_click_seller_dashboard(driver))
-    auction.assert_auctions_seller_dashboard_bid()
-    time.sleep(3)
+    with allure.step("перевірка ставки"):
+        auction.msg_auctions_bid("fail")
+
+
+    with allure.step("робимо ставку"):
+        auction.wait(AuctionPageLocators.TIME_AUCTION)
+        auction.auction_name()
+        auction.do_click(AuctionPageLocators.AUTOBID)
+        auction.get_min_bid_one()
+        auction.do_click(AuctionPageLocators.PLACE_BID)
+        auction.do_click(AuctionPageLocators.CONFIRM)
+        auction.wait(AuctionPageLocators.TIME_AUCTION)
+        # auction.success_auctions_autobid()
+
+    with allure.step("перевірка ставки"):
+        auction.msg_auctions_bid("auto")
+        auction.do_click(AuctionPageLocators.AUCTION_DETAILS_TAB)
+        auction.assert_auctions()
+        auction.open_new_tab("https://store-stage2.softserveinc.com")
+
+        auction.do_click(HomePageLocators.ARROW)
+        auction.do_click(HomePageLocators.MYACCOUNT)
+        auction.do_click(AuctionPageLocators.MY_ACCOUNT_AUCTION_BID_DETAILS)
+        auction.auction_bid_my_account()
+
+        auction.open_new_tab("https://store-stage2.softserveinc.com")
+        auction.switch_to_tab(-1)  # на останню відкриту
+        auction.do_click(HomePageLocators.SELLER_DASHBOARD_LINK)
+        auction.do_click(SellerDashboard.SELLER_DASHBOARD_AUCTION)
+        auction.do_click(SellerDashboard.SELLER_DASHBOARD_AUCTION_LIST)
+        #   auction.do_click(HomePageLocators.SELLER_DASHBOARD_AUCTION_VIEW)
+        auction.do_click(AssertsAuction.auction_edit_click_seller_dashboard(driver_incognito))
+        auction.assert_auctions_seller_dashboard_bid()
+        time.sleep(3)
