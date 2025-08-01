@@ -6,6 +6,17 @@ from pages.auction_page import AssertsAuction
 from locators.auction_page_locators import AuctionPageLocators
 from locators.seller_dashboard_locators import SellerDashboard
 from locators.magento_admin_locators import MagentoAdmin
+import allure
+
+
+
+@allure.epic("Auction Process")
+@allure.feature("Auction")
+@allure.story("Ставлення ставок")
+@allure.severity(allure.severity_level.BLOCKER)
+@allure.label("owner", "Grisha")
+@allure.tag("regression", "auction")
+@allure.description("Тест перевіряє ставлення ставок")
 
 
 @pytest.mark.auction
@@ -17,29 +28,35 @@ from locators.magento_admin_locators import MagentoAdmin
 
 def test_m_auction_buy_now(chrome_driver):
 
-    test_driver = chrome_driver
+    with allure.step("Відкривання браузера"):
 
-    auction = AssertsAuction(test_driver, "https://store-stage2.softserveinc.com")
-    auction.open()
-    time.sleep(3)
+        test_driver = chrome_driver
 
-    # auction.do_click(HomePageLocators.RECENTLY_ADDED_SECOND)
-    # auction.wait(AuctionPageLocators.TIME_AUCTION)
-    # auction.auction_name()
-    # auction.get_min_bid_one()
-    # auction.do_click(AuctionPageLocators.BUY_NOW)
-    # auction.do_click(AuctionPageLocators.CONFIRM)
-    # auction.wait(AuctionPageLocators.TIME_AUCTION)
-    # auction.msg_auctions_bid("success")
-    # auction.do_click(AuctionPageLocators.AUCTION_DETAILS_TAB)
-    auction.do_click(HomePageLocators.SELLER_DASHBOARD_LINK)
-    auction.do_click(SellerDashboard.SELLER_DASHBOARD_AUCTION)
-    time.sleep(3)
-    auction.do_click(SellerDashboard.SELLER_DASHBOARD_AUCTION_LIST)
-    time.sleep(3)
-    auction.auction_buy_now_assert("Auction Time End")
-    auction.do_click(SellerDashboard.PRODUCTS)
-    time.sleep(3)
-    auction.do_click(SellerDashboard.MY_PRODUCT_LIST)
-    time.sleep(3)
-    auction.auction_buy_now_assert("Search")
+        auction = AssertsAuction(test_driver, "https://store-stage2.softserveinc.com")
+        auction.open()
+        time.sleep(3)
+
+    with allure.step("робимо ставку"):
+
+        # auction.do_click(HomePageLocators.RECENTLY_ADDED_SECOND)
+        # auction.wait(AuctionPageLocators.TIME_AUCTION)
+        # auction.auction_name()
+        # auction.get_min_bid_one()
+        # auction.do_click(AuctionPageLocators.BUY_NOW)
+        # auction.do_click(AuctionPageLocators.CONFIRM)
+        # auction.wait(AuctionPageLocators.TIME_AUCTION)
+
+    with allure.step("перевірка ставки"):
+        # auction.msg_auctions_bid("success")
+        # auction.do_click(AuctionPageLocators.AUCTION_DETAILS_TAB)
+        auction.do_click(HomePageLocators.SELLER_DASHBOARD_LINK)
+        auction.do_click(SellerDashboard.SELLER_DASHBOARD_AUCTION)
+        time.sleep(3)
+        auction.do_click(SellerDashboard.SELLER_DASHBOARD_AUCTION_LIST)
+        time.sleep(3)
+        auction.auction_buy_now_assert("Auction Time End")
+        auction.do_click(SellerDashboard.PRODUCTS)
+        time.sleep(3)
+        auction.do_click(SellerDashboard.MY_PRODUCT_LIST)
+        time.sleep(3)
+        auction.auction_buy_now_assert("Search")
