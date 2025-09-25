@@ -11,6 +11,12 @@ import os
 from typing import Optional
 from selenium.webdriver.remote.webdriver import WebDriver
 import allure
+from selenium.common.exceptions import TimeoutException, ElementClickInterceptedException , ElementNotInteractableException
+from selenium.webdriver.support.ui import WebDriverWait
+from selenium.webdriver.support import expected_conditions as EC
+
+
+
 
 
 class BasePage:
@@ -61,7 +67,6 @@ class BasePage:
 
 
 
-
         @allure.step("Клік по елементу {locator}")
         def do_click(self, locator, timeout=10):                    #на кожному блоці важливі відступи try - except , бо я кщо на одному рівні то прицює незалежно одни від одного
 #            for locator in locators:
@@ -76,7 +81,19 @@ class BasePage:
                 #time.sleep(2)
                 return
             except TimeoutException:
+                screenshot = f"screenshots/timeout_click_{locator[1]}.png"
+                self.driver.save_screenshot(screenshot)
                 logger.warning(f"⏳ Час очікування вичерпано для клікабельності елемента {locator}. Пробуємо другий метод.")
+
+            except ElementClickInterceptedException:
+                screenshot = f"screenshots/intercepted_click_{locator[1]}.png"
+                self.driver.save_screenshot(screenshot)
+                logger.warning(f"⚠️ Клік перехоплений іншим елементом (clickable) {locator}. 📸 {screenshot}")
+
+            except Exception as e:
+                screenshot = f"screenshots/unexpected_click_{locator[1]}.png"
+                self.driver.save_screenshot(screenshot)
+                logger.warning(f"💥 Неочікувана помилка (clickable) {locator}. 📸 {screenshot}")
 
 
                 try:
@@ -84,8 +101,22 @@ class BasePage:
                     logger.info(f"✅ Успішно клікнули по локатору: {locator} (visibility_of_element_located)")
                     #time.sleep(2)
                     return
+
                 except TimeoutException:
-                    logger.warning(f"⏳ Час очікування вичерпано для видимості елемента {locator}.  Пробуємо третій метод.")
+                    screenshot = f"screenshots/timeout_click_{locator[1]}.png"
+                    self.driver.save_screenshot(screenshot)
+                    logger.warning(
+                        f"⏳ Час очікування вичерпано для клікабельності елемента {locator}. Пробуємо другий метод.")
+
+                except ElementClickInterceptedException:
+                    screenshot = f"screenshots/intercepted_click_{locator[1]}.png"
+                    self.driver.save_screenshot(screenshot)
+                    logger.warning(f"⚠️ Клік перехоплений іншим елементом (clickable) {locator}. 📸 {screenshot}")
+
+                except Exception as e:
+                    screenshot = f"screenshots/unexpected_click_{locator[1]}.png"
+                    self.driver.save_screenshot(screenshot)
+                    logger.warning(f"💥 Неочікувана помилка (clickable) {locator}. 📸 {screenshot}")
 
 
                     try:
@@ -93,10 +124,25 @@ class BasePage:
                         logger.info(f"✅ Успішно клікнули по локатору: {locator} (presence_of_element_located)")
                         #time.sleep(2)
                         return
+
                     except TimeoutException:
-                        logger.error(f"🟠 Час очікування вичерпано для видимості елемента {locator}. Не вдалося клікнути.")
-                        self.driver.save_screenshot("screenshots/error_click.png")
-                        logger.error("📸 Скріншот збережено: screenshots/error_click.png")
+                        screenshot = f"screenshots/timeout_click_{locator[1]}.png"
+                        self.driver.save_screenshot(screenshot)
+                        logger.error(
+                            f"⏳ Час очікування вичерпано для клікабельності елемента {locator}. Пробуємо другий метод.")
+
+                    except ElementClickInterceptedException:
+                        screenshot = f"screenshots/intercepted_click_{locator[1]}.png"
+                        self.driver.save_screenshot(screenshot)
+                        logger.error(f"⚠️ Клік перехоплений іншим елементом (clickable) {locator}. 📸 {screenshot}")
+
+                    except Exception as e:
+                        screenshot = f"screenshots/unexpected_click_{locator[1]}.png"
+                        self.driver.save_screenshot(screenshot)
+                        logger.exception(f"💥 Неочікувана помилка (clickable) {locator}. 📸 {screenshot}")
+
+
+            #raise AssertionError(f"Не вдалося клікнути по {locator} жодним методом.")
 
             #time.sleep(1)
 
@@ -202,15 +248,21 @@ class BasePage:
         def loading_wheel(self, url):  # ждать пока не пропадет колесо при добавлении в карту и на шипинг страницах
                 pass
 
-
+        @allure.step("Введення значення '{value}' у поле {locator}")
         def do_send_keys(self, locator, value, timeout=5):
-#               self.wait_for_page_load()
-                element = WebDriverWait(self.driver, 10).until(EC.element_to_be_clickable(locator))
-                #self.highlight_element(element)
-                element.clear()
-                element.send_keys(value)
-                logger.info(f"⌨️ Введено значення '{value}' у поле {locator}")
-                #time.sleep(2)
+# #         self.wait_for_page_load()
+            element = WebDriverWait(self.driver, 10).until(EC.element_to_be_clickable(locator))
+            #self.highlight_element(element)
+            element.clear()
+            element.send_keys(value)
+            logger.info(f"⌨️ Введено значення '{value}' у поле {locator}")
+#           time.sleep(2)
+
+
+
+
+
+
 
 
         def do_select(self, locator, value):
@@ -241,10 +293,85 @@ class BasePage:
             time.sleep(2)
 
 
+        def handle_exception(self, error, locator, action="action", allowed=None):
+            # гарантуємо, що є папка для скрінів
+            os.makedirs("screenshots", exist_ok=True)
+
+            screenshot = f"screenshots/{action}_{int(time.time())}.png"
+            self.driver.save_screenshot(screenshot)
+
+            err = type(error).__name__
+
+            if allowed and err in allowed:
+                msg = f"❌ [{err}] при {action} {locator}. 📸 {screenshot}"
+                print(msg)
+                logger.warning(msg)
+            else:
+                msg = f"💥 Неочікувана [{err}] при {action} {locator}. 📸 {screenshot}"
+                print(msg)
+                logger.error(msg)
+
+
+
+
+
+        @allure.step("Клік по елементу(ах) {locator_or_list}")
+        def do_click1(self, locator_or_list, timeout=10, retries=2):
+            allowed = ["TimeoutException", "ElementClickInterceptedException", "StaleElementReferenceException"]
+
+            # Якщо передано один локатор (tuple) — обгортаємо його у список
+            locators = locator_or_list if isinstance(locator_or_list, list) else [locator_or_list]
+
+            strategies = [
+                ("clickable", EC.element_to_be_clickable),
+                ("visible", EC.visibility_of_element_located),
+                ("presence", EC.presence_of_element_located),
+            ]
+
+            for locator in locators:
+                print(f"▶️ Перевірка локатора {locator}")
+                for attempt in range(1, retries + 1):
+                    for name, cond in strategies:
+                        try:
+                            el = WebDriverWait(self.driver, timeout).until(cond(locator))
+                            self.highlight_element(el)  # якщо хочеш підсвітку залишити
+                            el.click()
+                            print(f"✅ click OK ({name}, try {attempt}) {locator}")
+                            return True
+                        except Exception as e:
+                            self.handle_exception(e, locator, action="click", allowed=allowed)
+
+                print(f"❌ FAIL {locator}, пробуємо наступний локатор...")
+
+            print("🛑 Жоден з локаторів не спрацював")
+            return False
+
+        @allure.step("Ввід тексту у елемент {locator}")
+        def do_send_keys2(self, locator, text, timeout=10):
+            allowed = ["TimeoutException", "ElementNotInteractableException"]
+
+            try:
+                el = WebDriverWait(self.driver, timeout).until(EC.visibility_of_element_located(locator))
+                el.clear()
+                el.send_keys(text)
+                print(f"✅ send OK {locator}")
+                return True
+            except Exception as e:
+                self.handle_exception(e, locator, action="send_keys", allowed=allowed)
+                print(f"❌ send FAIL {locator}")
+                return False
+
+
 
         def do_wait_func(self, func):
 #                WebDriverWait(self.driver, timeout).until(func)
                 pass
+
+
+
+
+
+
 
 
 #        def wait_for_page_load(self, timeout=10):
