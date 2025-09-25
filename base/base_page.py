@@ -7,7 +7,7 @@ import os
 from typing import Optional
 from selenium.webdriver.remote.webdriver import WebDriver
 import allure
-from selenium.common.exceptions import TimeoutException, ElementClickInterceptedException, ElementNotInteractableException
+from selenium.common.exceptions import TimeoutException, ElementClickInterceptedException
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 
