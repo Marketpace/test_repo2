@@ -1,4 +1,3 @@
-
 import time
 from selenium.webdriver.support.ui import Select
 import configparser
@@ -7,14 +6,19 @@ import os
 from typing import Optional
 from selenium.webdriver.remote.webdriver import WebDriver
 import allure
-from selenium.common.exceptions import TimeoutException, ElementClickInterceptedException
+from selenium.common.exceptions import (
+    TimeoutException,
+    ElementClickInterceptedException,
+)
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 
 
 class BasePage:
 
-    def __init__(self, driver: WebDriver, url: Optional[str] = None, implicit_wait=5) -> None:
+    def __init__(
+        self, driver: WebDriver, url: Optional[str] = None, implicit_wait=5
+    ) -> None:
         self.driver = driver
         self.driver.implicitly_wait(implicit_wait)
 
@@ -22,12 +26,13 @@ class BasePage:
             # Читання конфігураційного файлу
             self.config = configparser.ConfigParser()
             self.config.read(
-                'C:/Users/hbilo/Desktop/P/pythonProject1/Config/config.ini')
+                "C:/Users/hbilo/Desktop/P/pythonProject1/Config/config.ini"
+            )
             # Якщо COUNTRY не задано, використовуємо 'ua',      з пейдж лоадера
             country = os.getenv("COUNTRY", "ua")
             # country = get_country()  # ось тут
             # Видаляємо зайві пробіли та лапки
-            self.url = self.config['urls'][country]
+            self.url = self.config["urls"][country]
 
         else:
             print("URL передано явно")
@@ -50,8 +55,7 @@ class BasePage:
 
     def highlight(self, locator):
         element = self.driver.find_element(*locator)
-        self.driver.execute_script(
-            "arguments[0].style.border='3px solid red'", element)
+        self.driver.execute_script("arguments[0].style.border='3px solid red'", element)
         return element
 
     def find(self, locator, timeout=10):
@@ -70,36 +74,44 @@ class BasePage:
         print("до кліку")
         try:
             logger.debug(
-                f"🔍Перевірка на клікабельність елемента: {locator} з таймаутом {timeout} секунд.")
+                f"🔍Перевірка на клікабельність елемента: {locator} з таймаутом {timeout} секунд."
+            )
             WebDriverWait(self.driver, timeout).until(
-                EC.element_to_be_clickable(locator)).click()
+                EC.element_to_be_clickable(locator)
+            ).click()
             logger.info(
-                f"✅ Успішно клікнули по локатору: {locator} (element_to_be_clickable)")
+                f"✅ Успішно клікнули по локатору: {locator} (element_to_be_clickable)"
+            )
             # time.sleep(2)
             return
         except TimeoutException:
             screenshot = f"screenshots/timeout_click_{locator[1]}.png"
             self.driver.save_screenshot(screenshot)
             logger.warning(
-                f"⏳ Час очікування вичерпано для клікабельності елемента {locator}. Пробуємо другий метод.")
+                f"⏳ Час очікування вичерпано для клікабельності елемента {locator}. Пробуємо другий метод."
+            )
 
         except ElementClickInterceptedException:
             screenshot = f"screenshots/intercepted_click_{locator[1]}.png"
             self.driver.save_screenshot(screenshot)
             logger.warning(
-                f"⚠️ Клік перехоплений іншим елементом (clickable) {locator}. 📸 {screenshot}")
+                f"⚠️ Клік перехоплений іншим елементом (clickable) {locator}. 📸 {screenshot}"
+            )
 
         except Exception as e:
             screenshot = f"screenshots/unexpected_click_{locator[1]}.png"
             self.driver.save_screenshot(screenshot)
             logger.warning(
-                f"💥 Неочікувана помилка (clickable) {locator}. 📸 {screenshot}")
+                f"💥 Неочікувана помилка (clickable) {locator}. 📸 {screenshot}"
+            )
 
             try:
                 WebDriverWait(self.driver, timeout).until(
-                    EC.visibility_of_element_located(locator)).click()
+                    EC.visibility_of_element_located(locator)
+                ).click()
                 logger.info(
-                    f"✅ Успішно клікнули по локатору: {locator} (visibility_of_element_located)")
+                    f"✅ Успішно клікнули по локатору: {locator} (visibility_of_element_located)"
+                )
                 # time.sleep(2)
                 return
 
@@ -107,25 +119,30 @@ class BasePage:
                 screenshot = f"screenshots/timeout_click_{locator[1]}.png"
                 self.driver.save_screenshot(screenshot)
                 logger.warning(
-                    f"⏳ Час очікування вичерпано для клікабельності елемента {locator}. Пробуємо другий метод.")
+                    f"⏳ Час очікування вичерпано для клікабельності елемента {locator}. Пробуємо другий метод."
+                )
 
             except ElementClickInterceptedException:
                 screenshot = f"screenshots/intercepted_click_{locator[1]}.png"
                 self.driver.save_screenshot(screenshot)
                 logger.warning(
-                    f"⚠️ Клік перехоплений іншим елементом (clickable) {locator}. 📸 {screenshot}")
+                    f"⚠️ Клік перехоплений іншим елементом (clickable) {locator}. 📸 {screenshot}"
+                )
 
             except Exception as e:
                 screenshot = f"screenshots/unexpected_click_{locator[1]}.png"
                 self.driver.save_screenshot(screenshot)
                 logger.warning(
-                    f"💥 Неочікувана помилка (clickable) {locator}. 📸 {screenshot}")
+                    f"💥 Неочікувана помилка (clickable) {locator}. 📸 {screenshot}"
+                )
 
                 try:
                     WebDriverWait(self.driver, timeout).until(
-                        EC.presence_of_element_located(locator)).click()
+                        EC.presence_of_element_located(locator)
+                    ).click()
                     logger.info(
-                        f"✅ Успішно клікнули по локатору: {locator} (presence_of_element_located)")
+                        f"✅ Успішно клікнули по локатору: {locator} (presence_of_element_located)"
+                    )
                     # time.sleep(2)
                     return
 
@@ -133,19 +150,22 @@ class BasePage:
                     screenshot = f"screenshots/timeout_click_{locator[1]}.png"
                     self.driver.save_screenshot(screenshot)
                     logger.error(
-                        f"⏳ Час очікування вичерпано для клікабельності елемента {locator}. Пробуємо другий метод.")
+                        f"⏳ Час очікування вичерпано для клікабельності елемента {locator}. Пробуємо другий метод."
+                    )
 
                 except ElementClickInterceptedException:
                     screenshot = f"screenshots/intercepted_click_{locator[1]}.png"
                     self.driver.save_screenshot(screenshot)
                     logger.error(
-                        f"⚠️ Клік перехоплений іншим елементом (clickable) {locator}. 📸 {screenshot}")
+                        f"⚠️ Клік перехоплений іншим елементом (clickable) {locator}. 📸 {screenshot}"
+                    )
 
                 except Exception as e:
                     screenshot = f"screenshots/unexpected_click_{locator[1]}.png"
                     self.driver.save_screenshot(screenshot)
                     logger.exception(
-                        f"💥 Неочікувана помилка (clickable) {locator}. 📸 {screenshot}")
+                        f"💥 Неочікувана помилка (clickable) {locator}. 📸 {screenshot}"
+                    )
 
         # raise AssertionError(f"Не вдалося клікнути по {locator} жодним методом.")
 
@@ -160,7 +180,8 @@ class BasePage:
     def highlight_element(self, element):
         """Підсвічує елемент жовтим кольором."""
         self.driver.execute_script(
-            "arguments[0].style.border='3px solid yellow'", element)
+            "arguments[0].style.border='3px solid yellow'", element
+        )
 
     def do_click1(self, locator_or_list, timeout=10):
         """
@@ -169,31 +190,37 @@ class BasePage:
         """
 
         # Якщо передано один локатор (tuple) — робимо список з одного елемента
-        locators = locator_or_list if isinstance(
-            locator_or_list, list) else [locator_or_list]
+        locators = (
+            locator_or_list if isinstance(locator_or_list, list) else [locator_or_list]
+        )
 
         for locator in locators:
             print("До кліку")
             try:
                 logger.debug(
-                    f"🔍Перевірка на клікабельність елемента: {locator} з таймаутом {timeout} секунд.")
+                    f"🔍Перевірка на клікабельність елемента: {locator} з таймаутом {timeout} секунд."
+                )
                 # 1️⃣ Перевірка клікабельності
                 el = WebDriverWait(self.driver, timeout).until(
-                    EC.element_to_be_clickable(locator))
+                    EC.element_to_be_clickable(locator)
+                )
                 self.highlight_element(el)
                 el.click()
                 logger.info(
-                    f"✅ Успішно клікнули по локатору: {locator} (element_to_be_clickable)")
+                    f"✅ Успішно клікнули по локатору: {locator} (element_to_be_clickable)"
+                )
                 # time.sleep(1)
                 return
             except TimeoutException:
                 logger.warning(
-                    f"⏳ Час очікування вичерпано для клікабельності елемента {locator}. Пробуємо другий метод.")
+                    f"⏳ Час очікування вичерпано для клікабельності елемента {locator}. Пробуємо другий метод."
+                )
 
                 try:
                     # 2️⃣ Перевірка видимості
                     el = WebDriverWait(self.driver, timeout).until(
-                        EC.element_to_be_clickable(locator))
+                        EC.element_to_be_clickable(locator)
+                    )
                     self.highlight_element(el)
                     el.click()
                     print(f"✅ Клік по локатору: {locator} (visible)")
@@ -205,7 +232,8 @@ class BasePage:
                     try:
                         # 3️⃣ Перевірка присутності
                         el = WebDriverWait(self.driver, timeout).until(
-                            EC.element_to_be_clickable(locator))
+                            EC.element_to_be_clickable(locator)
+                        )
                         self.highlight_element(el)
                         el.click()
                         print(f"✅ Клік по локатору: {locator} (presence)")
@@ -213,7 +241,8 @@ class BasePage:
                         return
                     except TimeoutException:
                         print(
-                            f"❌ {locator} не спрацював, пробуємо наступний локатор...")
+                            f"❌ {locator} не спрацював, пробуємо наступний локатор..."
+                        )
 
                 print("🛑 Жоден з локаторів не спрацював")
         # time.sleep(1)
@@ -243,12 +272,14 @@ class BasePage:
     def do_send_keys(self, locator, value, timeout=5):
         # #         self.wait_for_page_load()
         element = WebDriverWait(self.driver, 10).until(
-            EC.element_to_be_clickable(locator))
+            EC.element_to_be_clickable(locator)
+        )
         # self.highlight_element(element)
         element.clear()
         element.send_keys(value)
         logger.info(f"⌨️ Введено значення '{value}' у поле {locator}")
-#           time.sleep(2)
+
+    #           time.sleep(2)
 
     def do_select(self, locator, value):
         select_element = self.driver.find_element(*locator)
@@ -258,27 +289,33 @@ class BasePage:
     def wait(self, locator, timeout=5):
         try:
             WebDriverWait(self.driver, timeout).until(
-                EC.element_to_be_clickable(locator))
+                EC.element_to_be_clickable(locator)
+            )
             logger.info(f"✅ Елемент {locator} став клікабельним")
         except TimeoutException:
             logger.warning(
-                f"⚠️ Час очікування вичерпано для клікабельності {locator}. Пробуємо інші стратегії...")
+                f"⚠️ Час очікування вичерпано для клікабельності {locator}. Пробуємо інші стратегії..."
+            )
 
             try:
                 WebDriverWait(self.driver, timeout).until(
-                    EC.presence_of_element_located(locator))
+                    EC.presence_of_element_located(locator)
+                )
                 logger.info(f"✅ Елемент {locator} з'явився в DOM")
             except TimeoutException:
                 logger.warning(
-                    f"⏳ Час очікування вичерпано для видимості елемента {locator}. Пробуємо третій метод.")
+                    f"⏳ Час очікування вичерпано для видимості елемента {locator}. Пробуємо третій метод."
+                )
 
                 try:
                     WebDriverWait(self.driver, timeout).until(
-                        EC.visibility_of_element_located(locator))
+                        EC.visibility_of_element_located(locator)
+                    )
                     logger.info(f"✅ Елемент {locator} став видимим")
                 except TimeoutException:
                     logger.error(
-                        f"⏳ Час очікування вичерпано для видимості елемента {locator}. Не вдалося клікнути.")
+                        f"⏳ Час очікування вичерпано для видимості елемента {locator}. Не вдалося клікнути."
+                    )
         time.sleep(2)
 
     def handle_exception(self, error, locator, action="action", allowed=None):
@@ -301,12 +338,16 @@ class BasePage:
 
     @allure.step("Клік по елементу(ах) {locator_or_list}")
     def do_click1(self, locator_or_list, timeout=10, retries=2):
-        allowed = ["TimeoutException", "ElementClickInterceptedException",
-                   "StaleElementReferenceException"]
+        allowed = [
+            "TimeoutException",
+            "ElementClickInterceptedException",
+            "StaleElementReferenceException",
+        ]
 
         # Якщо передано один локатор (tuple) — обгортаємо його у список
-        locators = locator_or_list if isinstance(
-            locator_or_list, list) else [locator_or_list]
+        locators = (
+            locator_or_list if isinstance(locator_or_list, list) else [locator_or_list]
+        )
 
         strategies = [
             ("clickable", EC.element_to_be_clickable),
@@ -319,8 +360,7 @@ class BasePage:
             for attempt in range(1, retries + 1):
                 for name, cond in strategies:
                     try:
-                        el = WebDriverWait(
-                            self.driver, timeout).until(cond(locator))
+                        el = WebDriverWait(self.driver, timeout).until(cond(locator))
                         # якщо хочеш підсвітку залишити
                         self.highlight_element(el)
                         el.click()
@@ -328,7 +368,8 @@ class BasePage:
                         return True
                     except Exception as e:
                         self.handle_exception(
-                            e, locator, action="click", allowed=allowed)
+                            e, locator, action="click", allowed=allowed
+                        )
 
             print(f"❌ FAIL {locator}, пробуємо наступний локатор...")
 
@@ -341,14 +382,14 @@ class BasePage:
 
         try:
             el = WebDriverWait(self.driver, timeout).until(
-                EC.visibility_of_element_located(locator))
+                EC.visibility_of_element_located(locator)
+            )
             el.clear()
             el.send_keys(text)
             print(f"✅ send OK {locator}")
             return True
         except Exception as e:
-            self.handle_exception(
-                e, locator, action="send_keys", allowed=allowed)
+            self.handle_exception(e, locator, action="send_keys", allowed=allowed)
             print(f"❌ send FAIL {locator}")
             return False
 
@@ -359,16 +400,19 @@ class BasePage:
 
 #        def wait_for_page_load(self, timeout=10):
 #                WebDriverWait(self.driver, timeout).until(
-#                        lambda d: d.execute_script("return document.readyState") == "complete")            #Очікує повного завантаження сторінки, включно з JavaScript#
+#                        lambda d: d.execute_script("return document.readyState") == "complete")
+#                        #Очікує повного завантаження сторінки, включно з JavaScript#
 
-       # def open(self, driver):
-        # self.driver.get(self.url)
+# def open(self, driver):
+# self.driver.get(self.url)
 
 
 #        def do_click(self, locator, timeout=10, implicit_wait=5):
 #               self.wait_for_page_load()
-#                self.driver.implicitly_wait(implicit_wait)                                                      # Встановлюємо неявне очікування тільки для цього методу
-#                WebDriverWait(self.driver, timeout).until(EC.element_to_be_clickable(locator)).click()          # Явне очікування, поки елемент не стане клікабельним
+#                self.driver.implicitly_wait(implicit_wait)
+# Встановлюємо неявне очікування тільки для цього методу
+#                WebDriverWait(self.driver, timeout).until(EC.element_to_be_clickable(locator)).click()
+# Явне очікування, поки елемент не стане клікабельним
 
 
 #        def do_click(self, locator, timeout=5):
