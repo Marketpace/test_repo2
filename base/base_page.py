@@ -16,9 +16,7 @@ from selenium.webdriver.support import expected_conditions as EC
 
 class BasePage:
 
-    def __init__(
-        self, driver: WebDriver, url: Optional[str] = None, implicit_wait=5
-    ) -> None:
+    def __init__(self, driver: WebDriver, url: Optional[str] = None, implicit_wait=5) -> None:
         self.driver = driver
         self.driver.implicitly_wait(implicit_wait)
 
