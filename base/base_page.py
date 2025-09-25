@@ -53,7 +53,8 @@ class BasePage:
 
     def highlight(self, locator):
         element = self.driver.find_element(*locator)
-        self.driver.execute_script("arguments[0].style.border='3px solid red'", element)
+        self.driver.execute_script(
+            "arguments[0].style.border='3px solid red'", element)
         return element
 
     def find(self, locator, timeout=10):
@@ -189,7 +190,8 @@ class BasePage:
 
         # Якщо передано один локатор (tuple) — робимо список з одного елемента
         locators = (
-            locator_or_list if isinstance(locator_or_list, list) else [locator_or_list]
+            locator_or_list if isinstance(locator_or_list, list) else [
+                locator_or_list]
         )
 
         for locator in locators:
@@ -344,7 +346,8 @@ class BasePage:
 
         # Якщо передано один локатор (tuple) — обгортаємо його у список
         locators = (
-            locator_or_list if isinstance(locator_or_list, list) else [locator_or_list]
+            locator_or_list if isinstance(locator_or_list, list) else [
+                locator_or_list]
         )
 
         strategies = [
@@ -358,7 +361,8 @@ class BasePage:
             for attempt in range(1, retries + 1):
                 for name, cond in strategies:
                     try:
-                        el = WebDriverWait(self.driver, timeout).until(cond(locator))
+                        el = WebDriverWait(
+                            self.driver, timeout).until(cond(locator))
                         # якщо хочеш підсвітку залишити
                         self.highlight_element(el)
                         el.click()
@@ -387,7 +391,8 @@ class BasePage:
             print(f"✅ send OK {locator}")
             return True
         except Exception as e:
-            self.handle_exception(e, locator, action="send_keys", allowed=allowed)
+            self.handle_exception(
+                e, locator, action="send_keys", allowed=allowed)
             print(f"❌ send FAIL {locator}")
             return False
 
