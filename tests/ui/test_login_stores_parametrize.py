@@ -1,21 +1,12 @@
-import os
-from selenium import webdriver
 import time
 import pytest
-from selenium.webdriver.common.by import By
-from locators.home_page_locators import HomePageLocators
-from pages.auction_page import AssertsAuction
-from locators.auction_page_locators import AuctionPageLocators
-from locators.seller_dashboard_locators import SellerDashboard
-from locators.magento_admin_locators import MagentoAdmin
-from factories.buyer_factory_stage2 import UIFactoryStage2
-from pages.external_user_login_page import ExternalUserLoginPage
 from factory_loader import get_factory
 
 
 @pytest.mark.parametrize("username, password, expected_result, expected_errors", [
     ("6737@ukr.net", "Password1", True, ""),  # валідний користувач
-    # ("qqq@ukr.net", "456", False,["The account sign-in was incorrect or your account is disabled temporarily. Please wait and try again later."]),  # невалідний користувач
+    # ("qqq@ukr.net", "456", False,["The account sign-in was incorrect or your account is disabled temporarily.
+    # Please wait and try again later."]),  # невалідний користувач
     ("furafh12+311@gmail.com", "Demo1234!", True, ""),  # валідний користувач
     # невалідний користувач
     ("2", "Password1", False, [
