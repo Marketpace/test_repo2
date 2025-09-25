@@ -1,3 +1,4 @@
+from selenium.webdriver.chromium.options import ChromiumOptions
 from selenium.webdriver.chromium.webdriver import ChromiumDriver
 from selenium.webdriver.common.desired_capabilities import DesiredCapabilities
 
@@ -38,13 +39,6 @@ class Service(service.ChromiumService):
             env=env,
             **kwargs,
         )
-
-
-
-from typing import Optional
-
-from selenium.webdriver.chromium.options import ChromiumOptions
-from selenium.webdriver.common.desired_capabilities import DesiredCapabilities
 
 
 class Options(ChromiumOptions):
@@ -89,7 +83,8 @@ class WebDriver(ChromiumDriver):
             keep_alive=keep_alive,
         )
 
-#WebDriver.get("https://google.com")  # - так не підійде бо треба спочатку створити класс
+# WebDriver.get("https://google.com")  # - так не підійде бо треба спочатку створити класс
+
 
 driver = WebDriver()
 driver.get("https://google.com")

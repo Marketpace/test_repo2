@@ -3,9 +3,9 @@ import time
 from base.base_page import BasePage
 
 
-
 def highlight(driver, element):
-    driver.execute_script("arguments[0].style.border='5px solid blue';", element)
+    driver.execute_script(
+        "arguments[0].style.border='5px solid blue';", element)
 
 
 def test_slider(driver):
@@ -26,7 +26,8 @@ def test_slider(driver):
     for _ in range(15):
         time.sleep(1)
 
-        slide = driver.find_element(By.XPATH,"//div[contains(@class, 'slick-slide') and contains(@style, 'opacity: 1')]")
+        slide = driver.find_element(
+            By.XPATH, "//div[contains(@class, 'slick-slide') and contains(@style, 'opacity: 1')]")
         index = slide.get_attribute("data-slick-index")
 
         # Якщо індекс змінився — підсвічуємо новий і додаємо
@@ -41,11 +42,3 @@ def test_slider(driver):
             break
 
     print("✅ Слайдер зсунувся автоматично")
-
-
-
-
-
-
-
-

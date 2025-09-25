@@ -1,12 +1,11 @@
 import time
-import pytest
-from selenium.webdriver.common.by import By
-from locators.home_page_locators import HomePageLocators
-from pages.auction_page import AssertsAuction
-from locators.auction_page_locators import AuctionPageLocators
-from locators.seller_dashboard_locators import SellerDashboard
-import allure
 
+import allure
+import pytest
+from locators.auction_page_locators import AuctionPageLocators
+from locators.home_page_locators import HomePageLocators
+from locators.seller_dashboard_locators import SellerDashboard
+from pages.auction_page import AssertsAuction
 
 
 @allure.epic("Auction Process")
@@ -16,14 +15,13 @@ import allure
 @allure.label("owner", "Grisha")
 @allure.tag("regression", "auction")
 @allure.description("Тест перевіряє ставлення ставок")
-
 @pytest.mark.order(11)
 @pytest.mark.auction
 @pytest.mark.regression
 def test_m_auction_autobid_bid(driver_incognito):
-
     with allure.step("Відкривання браузера"):
-        auction = AssertsAuction(driver_incognito, "https://store-stage2.softserveinc.com/en_UA/customer/external/login")
+        auction = AssertsAuction(
+            driver_incognito, "https://store-stage2.softserveinc.com/en_UA/customer/external/login")
         auction.open()
         time.sleep(3)
 
@@ -31,7 +29,6 @@ def test_m_auction_autobid_bid(driver_incognito):
         auction.do_send_keys(HomePageLocators.EMAIL, "6737@ukr.net")
         auction.do_send_keys(HomePageLocators.PASSWORD_EX, "Password1")
         auction.do_click(HomePageLocators.SIGN_IN)
-
 
         auction.do_click(HomePageLocators.RECENTLY_ADDED_SECOND)
         auction.wait(AuctionPageLocators.TIME_AUCTION)
@@ -64,11 +61,12 @@ def test_m_auction_autobid_bid(driver_incognito):
         auction.auction_bid_my_account()
 
         auction.open_new_tab("https://store-stage2.softserveinc.com")
-        auction.switch_to_tab(-1)                                         #на останню відкриту
+        auction.switch_to_tab(-1)  # на останню відкриту
         auction.do_click(HomePageLocators.SELLER_DASHBOARD_LINK)
         auction.do_click(SellerDashboard.SELLER_DASHBOARD_AUCTION)
         auction.do_click(SellerDashboard.SELLER_DASHBOARD_AUCTION_LIST)
-    #   auction.do_click(HomePageLocators.SELLER_DASHBOARD_AUCTION_VIEW)
-        auction.do_click(AssertsAuction.auction_edit_click_seller_dashboard(driver_incognito))
+        #   auction.do_click(HomePageLocators.SELLER_DASHBOARD_AUCTION_VIEW)
+        auction.do_click(
+            AssertsAuction.auction_edit_click_seller_dashboard(driver_incognito))
         auction.assert_auctions_seller_dashboard_bid()
         time.sleep(3)

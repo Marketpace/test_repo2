@@ -1,5 +1,5 @@
 
-from pages.payment_page import AssertOrderStatus
+from pages.payment_page import PaymentPage
 import time
 from locators.filter_locators import FiltersSellerDashboardOrdersPageLocators
 from locators.home_page_locators import HomePageLocators
@@ -14,19 +14,17 @@ def test_m_filters3_orders(driver):
     filters = OrderFiltersPage(driver, "https://store-stage2.softserveinc.com")
     filters.open()
     time.sleep(1)
-    filters.do_click(AssertOrderStatus.SELLER_DASHBOARD_LINK)
+    filters.do_click(PaymentPage.SELLER_DASHBOARD_LINK)
     time.sleep(3)
     filters.do_click(SellerDashboard.SELLER_DASHBOARD_ORDERS_FILTER_BUTTON)
     filters.do_click(FiltersSellerDashboardOrdersPageLocators.status)
     time.sleep(5)
-
 
     filters.filter_by_select_universal(
         "//li[contains(@class, 'admin__action-multiselect-menu-inner-item')]//label[@class='admin__action-multiselect-label']",
         "Status",
         allowed_values=["Canceled", "Complete", "Mono Pay Paid"])
     time.sleep(3)
-
 
     time.sleep(15)
     filters.do_click(FiltersSellerDashboardOrdersPageLocators.Approval_Status)
@@ -37,7 +35,6 @@ def test_m_filters3_orders(driver):
         allowed_values=["Disapproved", "Approved"])
     time.sleep(3)
 
-
     time.sleep(15)
     filters.do_click(FiltersSellerDashboardOrdersPageLocators.Payment_Method)
     time.sleep(3)
@@ -47,7 +44,6 @@ def test_m_filters3_orders(driver):
         allowed_values=["Mono Pay"])
     time.sleep(3)
 
-
     time.sleep(15)
     filters.do_click(FiltersSellerDashboardOrdersPageLocators.Customer_Group)
     time.sleep(3)
@@ -56,7 +52,3 @@ def test_m_filters3_orders(driver):
         "Customer Group",
         allowed_values=["General"])
     time.sleep(3)
-
-
-
-

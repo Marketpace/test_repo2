@@ -1,16 +1,23 @@
+import time
+
+from applitools.selenium import Eyes, RectangleSize
 from selenium.webdriver.common.by import By
 from base.base_page import BasePage
-import time
-from applitools.selenium import Eyes, RectangleSize
 
 
 class FooterPage(BasePage):
-    CONTACT_US = (By.CSS_SELECTOR, "#html-body > div.page-wrapper > footer > div > div > p:nth-child(1) > a:nth-child(1) > img")
-    FEEDBACK = (By.CSS_SELECTOR, "#html-body > div.page-wrapper > footer > div > div > p:nth-child(1) > a:nth-child(2) > img")
-    SUPPORT = (By.CSS_SELECTOR, "#html-body > div.page-wrapper > footer > div > div > p:nth-child(1) > a:nth-child(3) > img")
-    FAQ = (By.CSS_SELECTOR, "#html-body > div.page-wrapper > footer > div > div > p:nth-child(1) > a:nth-child(4) > img")
-    PRIVACY_POLICY = (By.CSS_SELECTOR, "#html-body > div.page-wrapper > footer > div > div > p:nth-child(2) > a")
-    TERMS_AND_CONDITIONS = (By.CSS_SELECTOR, "#html-body > div.page-wrapper > footer > div > div > p:nth-child(3) > a")
+    CONTACT_US = (
+        By.CSS_SELECTOR, "#html-body > div.page-wrapper > footer > div > div > p:nth-child(1) > a:nth-child(1) > img")
+    FEEDBACK = (By.CSS_SELECTOR,
+                "#html-body > div.page-wrapper > footer > div > div > p:nth-child(1) > a:nth-child(2) > img")
+    SUPPORT = (By.CSS_SELECTOR,
+               "#html-body > div.page-wrapper > footer > div > div > p:nth-child(1) > a:nth-child(3) > img")
+    FAQ = (
+    By.CSS_SELECTOR, "#html-body > div.page-wrapper > footer > div > div > p:nth-child(1) > a:nth-child(4) > img")
+    PRIVACY_POLICY = (
+        By.CSS_SELECTOR, "#html-body > div.page-wrapper > footer > div > div > p:nth-child(2) > a")
+    TERMS_AND_CONDITIONS = (
+        By.CSS_SELECTOR, "#html-body > div.page-wrapper > footer > div > div > p:nth-child(3) > a")
     COPYRIGHT = (By.CSS_SELECTOR, "/html/body/div[3]/small/span")
 
     def __init__(self, driver, url):
@@ -34,8 +41,6 @@ class FooterPage(BasePage):
     def open_terms_and_conditions(self):
         self.do_click(self.TERMS_AND_CONDITIONS)
 
-
-
     def assert_footer(self, locator: tuple, expected_url: str) -> None:
         pages = [
             "https://store-stage2.softserveinc.com/en_UA/marketplace/seller/profile/shop/dilin/store_id/5",
@@ -57,10 +62,7 @@ class FooterPage(BasePage):
 
             assert current_url == expected_url, f"❌ URL не збігається: {current_url}"
 
-
-
     def applitools_footer(self, test_name: str, url: str) -> None:
-
         # Створюємо Applitools Eyes
         eyes = Eyes()
         eyes.api_key = 'j18AoFk9hBcYnun6T24cnLhHIDK1fFHJYTpLWqt106Pgk110'
@@ -69,7 +71,8 @@ class FooterPage(BasePage):
         eyes.open(
             driver=self.driver,
             app_name="Demo App",
-            test_name=test_name,                                    # 👈 тут передається test_name як параметр
+            # 👈 тут передається test_name як параметр
+            test_name=test_name,
             viewport_size=RectangleSize(800, 600)
         )
 
@@ -80,4 +83,3 @@ class FooterPage(BasePage):
 
         # Закриваємо очі (відправка результатів)
         eyes.close()
-

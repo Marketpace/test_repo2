@@ -1,14 +1,9 @@
 import time
+
 import pytest
-from selenium.webdriver.common.by import By
-from locators.home_page_locators import HomePageLocators
-from pages.auction_page import AssertsAuction
-from locators.auction_page_locators import AuctionPageLocators
 from Utils.Composite_Page_Element import ProductForm
 from Utils.builder import ProductBuilder
 from locators.magento_admin_product_locators import MagentoAdminProductLocators
-
-
 
 
 @pytest.mark.product
@@ -34,8 +29,8 @@ def test_create_product(driver):
 
     )
 
-
-    form = ProductForm(driver,"https://store-stage2.softserveinc.com/magento_admin/")
+    form = ProductForm(
+        driver, "https://store-stage2.softserveinc.com/magento_admin/")
     form.open()
     form.do_click(MagentoAdminProductLocators.CATALOG)
     form.do_click(MagentoAdminProductLocators.PRODUCTS)

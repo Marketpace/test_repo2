@@ -1,13 +1,10 @@
 import time
-import pytest
-from selenium.webdriver.common.by import By
-from locators.home_page_locators import HomePageLocators
-from pages.auction_page import AssertsAuction
-from locators.auction_page_locators import AuctionPageLocators
-from locators.seller_dashboard_locators import SellerDashboard
-from locators.magento_admin_locators import MagentoAdmin
-import allure
 
+import allure
+import pytest
+from locators.home_page_locators import HomePageLocators
+from locators.seller_dashboard_locators import SellerDashboard
+from pages.auction_page import AssertsAuction
 
 
 @allure.epic("Auction Process")
@@ -17,27 +14,21 @@ import allure
 @allure.label("owner", "Grisha")
 @allure.tag("regression", "auction")
 @allure.description("Тест перевіряє ставлення ставок")
-
-
 @pytest.mark.auction
-@pytest.mark.regression      # Цей тест входить у групу regression
-@pytest.mark.smoke           # І водночас у групу smoke
-@pytest.mark.order(1)        # Має виконуватись першим
-
-
-
+@pytest.mark.regression  # Цей тест входить у групу regression
+@pytest.mark.smoke  # І водночас у групу smoke
+@pytest.mark.order(1)  # Має виконуватись першим
 def test_m_auction_buy_now(chrome_driver):
-
     with allure.step("Відкривання браузера"):
-
         test_driver = chrome_driver
 
-        auction = AssertsAuction(test_driver, "https://store-stage2.softserveinc.com")
+        auction = AssertsAuction(
+            test_driver, "https://store-stage2.softserveinc.com")
         auction.open()
         time.sleep(3)
 
     with allure.step("робимо ставку"):
-
+        time.sleep(1)
         # auction.do_click(HomePageLocators.RECENTLY_ADDED_SECOND)
         # auction.wait(AuctionPageLocators.TIME_AUCTION)
         # auction.auction_name()

@@ -10,8 +10,6 @@ import os
 # _country = os.getenv("COUNTRY", "ua").lower()
 
 
-
-
 def get_factory(driver):
     # env = os.getenv("ENV", "stage1").lower()  # default: stage1
     #
@@ -21,8 +19,6 @@ def get_factory(driver):
     #     return UIFactoryStage2(driver)
     # else:
     #     raise ValueError(f"❌ Unknown ENV: {env}")
-
-
 
     config = configparser.ConfigParser()
     config.read('C:/Users/hbilo/Desktop/P/pythonProject1/Config/config.ini')

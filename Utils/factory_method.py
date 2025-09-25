@@ -3,8 +3,6 @@ from Utils.Composite_Page_Element import ProductForm
 from pages.auction_page import AuctionPageLocators
 
 
-
-
 class PageFactory:
     @staticmethod
     def get_page(page_name, driver):
@@ -16,9 +14,3 @@ class PageFactory:
             return AuctionPageLocators(driver, base_url)
         else:
             raise ValueError(f"Unknown page: {page_name}")
-
-
-
-
-
-

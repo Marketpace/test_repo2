@@ -1,13 +1,12 @@
 import time
-import pytest
-from selenium.webdriver.common.by import By
-from locators.home_page_locators import HomePageLocators
-from pages.auction_page import AssertsAuction
-from locators.auction_page_locators import AuctionPageLocators
-from locators.seller_dashboard_locators import SellerDashboard
-from locators.magento_admin_locators import MagentoAdmin
-import allure
 
+import allure
+import pytest
+from locators.auction_page_locators import AuctionPageLocators
+from locators.home_page_locators import HomePageLocators
+from locators.magento_admin_locators import MagentoAdmin
+from locators.seller_dashboard_locators import SellerDashboard
+from pages.auction_page import AssertsAuction
 
 
 @allure.epic("Auction Process")
@@ -17,14 +16,13 @@ import allure
 @allure.label("owner", "Grisha")
 @allure.tag("regression", "auction")
 @allure.description("Тест перевіряє ставлення ставок")
-
 @pytest.mark.auction
 @pytest.mark.regression
 @pytest.mark.order(4)
 def test_m_auction_bid_autobid(driver):
-
     with allure.step("Відкривання браузера"):
-        auction = AssertsAuction(driver, "https://store-stage2.softserveinc.com")
+        auction = AssertsAuction(
+            driver, "https://store-stage2.softserveinc.com")
         auction.open()
         time.sleep(3)
 
@@ -32,7 +30,6 @@ def test_m_auction_bid_autobid(driver):
         auction.do_click(HomePageLocators.RECENTLY_ADDED_SECOND)
         auction.wait(AuctionPageLocators.TIME_AUCTION)
         auction.auction_name()
-
 
         auction.get_min_bid_one()
         auction.do_click(AuctionPageLocators.PLACE_BID)
@@ -60,18 +57,18 @@ def test_m_auction_bid_autobid(driver):
         auction.auction_bid_my_account()
 
         auction.open_new_tab("https://store-stage2.softserveinc.com")
-        auction.switch_to_tab(-1)                                         #на останню відкриту
+        auction.switch_to_tab(-1)  # на останню відкриту
         auction.do_click(HomePageLocators.SELLER_DASHBOARD_LINK)
         auction.do_click(SellerDashboard.SELLER_DASHBOARD_AUCTION)
         auction.do_click(SellerDashboard.SELLER_DASHBOARD_AUCTION_LIST)
-    #   auction.do_click(HomePageLocators.SELLER_DASHBOARD_AUCTION_VIEW)
-        auction.do_click(AssertsAuction.auction_edit_click_seller_dashboard(driver))
+        #   auction.do_click(HomePageLocators.SELLER_DASHBOARD_AUCTION_VIEW)
+        auction.do_click(
+            AssertsAuction.auction_edit_click_seller_dashboard(driver))
         auction.assert_auctions_seller_dashboard_bid()
         time.sleep(3)
-        auction.open_new_tab("https://store-stage2.softserveinc.com/magento_admin/")
+        auction.open_new_tab(
+            "https://store-stage2.softserveinc.com/magento_admin/")
         auction.switch_to_tab(-1)
         auction.do_click(MagentoAdmin.STORES_ADMIN)
         auction.do_click(MagentoAdmin.EMAIL_LOG_ADMIN)
         auction.auction_notification("curr")
-
-

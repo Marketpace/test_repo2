@@ -4,19 +4,20 @@ from selenium.webdriver.common.keys import Keys
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 from datetime import datetime
-from pages.payment_page import AssertOrderStatus
+from pages.payment_page import PaymentPage
 import time
 from locators.filter_locators import FiltersSellerDashboardOrdersPageLocators
 from locators.home_page_locators import HomePageLocators
 import random
 from locators.seller_dashboard_locators import SellerDashboard
 
+
 def test_m_filters3_orders(driver):
 
-    filters = AssertOrderStatus(driver, "https://store-stage2.softserveinc.com")
+    filters = PaymentPage(driver, "https://store-stage2.softserveinc.com")
     filters.open()
     time.sleep(1)
-    filters.do_click(AssertOrderStatus.SELLER_DASHBOARD_LINK)
+    filters.do_click(PaymentPage.SELLER_DASHBOARD_LINK)
     time.sleep(5)
     filters.do_click(SellerDashboard.SELLER_DASHBOARD_ORDERS_FILTER_BUTTON)
     filters.do_click(FiltersSellerDashboardOrdersPageLocators.status)
@@ -51,7 +52,8 @@ def test_m_filters3_orders(driver):
     # (колонку можеш підставити вручну або знайти динамічно)
     column_index = 11  # ← змінити на правильну колонку!
 
-    cells = driver.find_elements(By.XPATH, f"//table/tbody/tr/td[{column_index}]")
+    cells = driver.find_elements(
+        By.XPATH, f"//table/tbody/tr/td[{column_index}]")
 
     if not cells:
         print("⚠️ У таблиці не знайдено жодного рядка після фільтрації")

@@ -4,19 +4,20 @@ from selenium.webdriver.common.keys import Keys
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 from datetime import datetime
-from pages.payment_page import AssertOrderStatus
+from pages.payment_page import PaymentPage
 import time
 from locators.filter_locators import FiltersSellerDashboardOrdersPageLocators
 from locators.home_page_locators import HomePageLocators
 import random
 from locators.seller_dashboard_locators import SellerDashboard
 
+
 def test_m_filters3_orders(driver):
 
-    filters = AssertOrderStatus(driver, "https://store-stage2.softserveinc.com")
+    filters = PaymentPage(driver, "https://store-stage2.softserveinc.com")
     filters.open()
     time.sleep(1)
-    filters.do_click(AssertOrderStatus.SELLER_DASHBOARD_LINK)
+    filters.do_click(PaymentPage.SELLER_DASHBOARD_LINK)
     time.sleep(5)
     filters.do_click(SellerDashboard.SELLER_DASHBOARD_ORDERS_FILTER_BUTTON)
     filters.do_click(FiltersSellerDashboardOrdersPageLocators.status)
@@ -35,8 +36,6 @@ def test_m_filters3_orders(driver):
 
     print(f"✅ Колонка 'Status' знайдена під індексом: {column_index}")
 
-
-
     # Список дозволених статусів для тесту
     allowed_statuses = ["Canceled", "Mono Pay Paid", "Complete"]
 
@@ -49,7 +48,8 @@ def test_m_filters3_orders(driver):
     print(f"🔎 Усього знайдено {len(labels)} чекбоксів")
 
     # Відфільтрувати лише дозволені статуси
-    filtered_labels = [l for l in labels if l.is_displayed() and l.text.strip() in allowed_statuses]
+    filtered_labels = [l for l in labels if l.is_displayed(
+    ) and l.text.strip() in allowed_statuses]
 
     if not filtered_labels:
         raise Exception("❌ Не знайдено жодного дозволеного статусу для вибору")
@@ -71,10 +71,9 @@ def test_m_filters3_orders(driver):
     # КРОК 6: Перевіряємо, що у всіх рядках таблиці є обране значення
     # (колонку можеш підставити вручну або знайти динамічно)
 
-
-
     # === Зчитуємо значення з цієї колонки
-    cells = driver.find_elements(By.XPATH, f"//table/tbody/tr/td[{column_index}]")
+    cells = driver.find_elements(
+        By.XPATH, f"//table/tbody/tr/td[{column_index}]")
 
     if not cells:
         print("⚠️ У таблиці не знайдено жодного рядка після фільтрації")

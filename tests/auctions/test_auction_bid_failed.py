@@ -1,12 +1,10 @@
 import time
+
+import allure
 import pytest
-from selenium.webdriver.common.by import By
+from locators.auction_page_locators import AuctionPageLocators
 from locators.home_page_locators import HomePageLocators
 from pages.auction_page import AssertsAuction
-from locators.auction_page_locators import AuctionPageLocators
-from locators.seller_dashboard_locators import SellerDashboard
-import allure
-
 
 
 @allure.epic("Auction Process")
@@ -16,15 +14,12 @@ import allure
 @allure.label("owner", "Grisha")
 @allure.tag("regression", "auction")
 @allure.description("Тест перевіряє ставлення ставок")
-
-
 @pytest.mark.auction
 @pytest.mark.order(6)
 def test_m_auction_bid_failed(chrome_driver):
-
     with allure.step("Відкривання браузера"):
-
-        auction = AssertsAuction(chrome_driver, "https://store-stage2.softserveinc.com")
+        auction = AssertsAuction(
+            chrome_driver, "https://store-stage2.softserveinc.com")
         auction.open()
         time.sleep(3)
 
@@ -33,7 +28,8 @@ def test_m_auction_bid_failed(chrome_driver):
         auction.wait(AuctionPageLocators.TIME_AUCTION)
         auction.auction_name()
         auction.get_curr_bid_one()
-        auction.do_send_keys(AuctionPageLocators.BID_INPUT_LOCATOR, auction.get_curr_bid_one())
+        auction.do_send_keys(
+            AuctionPageLocators.BID_INPUT_LOCATOR, auction.get_curr_bid_one())
 
         auction.do_click(AuctionPageLocators.PLACE_BID)
         auction.do_click(AuctionPageLocators.CONFIRM)

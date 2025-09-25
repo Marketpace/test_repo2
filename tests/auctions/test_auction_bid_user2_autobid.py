@@ -1,14 +1,13 @@
 import time
-import pytest
-from selenium.webdriver.common.by import By
-from locators.home_page_locators import HomePageLocators
-from pages.auction_page import AssertsAuction
-from locators.auction_page_locators import AuctionPageLocators
-import pyautogui
-from locators.seller_dashboard_locators import SellerDashboard
-from locators.magento_admin_locators import MagentoAdmin
-import allure
 
+import allure
+import pyautogui
+import pytest
+from locators.auction_page_locators import AuctionPageLocators
+from locators.home_page_locators import HomePageLocators
+from locators.magento_admin_locators import MagentoAdmin
+from locators.seller_dashboard_locators import SellerDashboard
+from pages.auction_page import AssertsAuction
 
 
 @allure.epic("Auction Process")
@@ -18,16 +17,13 @@ import allure
 @allure.label("owner", "Grisha")
 @allure.tag("regression", "auction")
 @allure.description("Тест перевіряє ставлення ставок")
-
-
 @pytest.mark.auction
 @pytest.mark.regression
 @pytest.mark.order(3)
 def test_m_auction_bid_user2_autobid(chrome_driver, chrome_driver2):
-
-
     with allure.step("Відкривання браузера"):
-        auction = AssertsAuction(chrome_driver, "https://store-stage2.softserveinc.com/en_UA/customer/external/login")
+        auction = AssertsAuction(
+            chrome_driver, "https://store-stage2.softserveinc.com/en_UA/customer/external/login")
         auction.open()
         time.sleep(3)
         auction.do_send_keys(HomePageLocators.EMAIL, "6737@ukr.net")
@@ -47,7 +43,6 @@ def test_m_auction_bid_user2_autobid(chrome_driver, chrome_driver2):
     with allure.step("перевірка ставки"):
         auction.msg_auctions_bid("success")
 
-
         auction.do_click(AuctionPageLocators.AUCTION_DETAILS_TAB)
         auction.assert_auctions()
         auction.open_new_tab("https://store-stage2.softserveinc.com")
@@ -61,18 +56,20 @@ def test_m_auction_bid_user2_autobid(chrome_driver, chrome_driver2):
         auction.do_click(SellerDashboard.SELLER_DASHBOARD_AUCTION)
         auction.do_click(SellerDashboard.SELLER_DASHBOARD_AUCTION_LIST)
         #   auction.do_click(HomePageLocators.SELLER_DASHBOARD_AUCTION_VIEW)
-        auction.do_click(AssertsAuction.auction_edit_click_seller_dashboard(chrome_driver))
+        auction.do_click(
+            AssertsAuction.auction_edit_click_seller_dashboard(chrome_driver))
         auction.assert_auctions_seller_dashboard_bid()
-        auction.open_new_tab("https://store-stage2.softserveinc.com/magento_admin/")
+        auction.open_new_tab(
+            "https://store-stage2.softserveinc.com/magento_admin/")
         auction.switch_to_tab(-1)
         auction.do_click(MagentoAdmin.STORES_ADMIN)
         auction.do_click(MagentoAdmin.EMAIL_LOG_ADMIN)
         auction.auction_notification("curr")
         pyautogui.hotkey("alt", "tab")
 
-
     with allure.step("Відкривання браузера"):
-        auction2 = AssertsAuction(chrome_driver2, "https://store-stage2.softserveinc.com")
+        auction2 = AssertsAuction(
+            chrome_driver2, "https://store-stage2.softserveinc.com")
         auction2.open()
 
     with allure.step("робимо ставку"):
@@ -99,13 +96,14 @@ def test_m_auction_bid_user2_autobid(chrome_driver, chrome_driver2):
         auction2.do_click(SellerDashboard.SELLER_DASHBOARD_AUCTION)
         auction2.do_click(SellerDashboard.SELLER_DASHBOARD_AUCTION_LIST)
         #   auction.do_click(HomePageLocators.SELLER_DASHBOARD_AUCTION_VIEW)
-        auction2.do_click(AssertsAuction.auction_edit_click_seller_dashboard(chrome_driver2))
+        auction2.do_click(
+            AssertsAuction.auction_edit_click_seller_dashboard(chrome_driver2))
         auction2.assert_auctions_seller_dashboard_bid()
         time.sleep(3)
-        auction.open_new_tab("https://store-stage2.softserveinc.com/magento_admin/")
+        auction.open_new_tab(
+            "https://store-stage2.softserveinc.com/magento_admin/")
         auction2.switch_to_tab(-1)
         auction2.do_click(MagentoAdmin.STORES_ADMIN)
         auction2.do_click(MagentoAdmin.EMAIL_LOG_ADMIN)
         auction2.auction_notification("min")
         pyautogui.hotkey("alt", "tab")
-

@@ -1,21 +1,13 @@
-from base.base_page import BasePage
-from selenium import webdriver
-from selenium.webdriver.common.by import By
-from selenium.webdriver.common.keys import Keys
-from selenium.webdriver.support.ui import WebDriverWait
-from selenium.webdriver.support import expected_conditions as EC
-from datetime import datetime
-from pages.payment_page import AssertOrderStatus
 import time
-from locators.FiltersSellerDashboardOrdersPageLocators import FiltersSellerDashboardOrdersPageLocators
-from locators.home_page_locators import HomePageLocators
-import random
-
-
+from selenium.webdriver.common.by import By
+from Loger_Config.Logger_Configuration import logger
+from base.base_page import BasePage
 
 
 class OrderFiltersPage(BasePage):
     def insert_column_value_into_input_and_validate(self, column_name: str, input_name: str):
+        logger.info(
+            f"🔍 Початок вставки значення з колонки '{column_name}' у поле '{input_name}'")
         # === КРОК 1: Знаходимо колонку за назвою
         headers = self.driver.find_elements(By.XPATH, "//table/thead/tr/th")
         column_index = None
@@ -24,14 +16,17 @@ class OrderFiltersPage(BasePage):
                 column_index = i
                 break
         if column_index is None:
+            logger.error(f"❌ Колонка '{column_name}' не знайдена")
             raise Exception(f"Колонка '{column_name}' не знайдена")
 
         # === КРОК 2: Беремо значення з першого рядка
-        cell = self.driver.find_element(By.XPATH, f"//table/tbody/tr[1]/td[{column_index}]").text.strip()
-        print(f"📥 Значення з колонки '{column_name}': {cell}")
+        cell = self.driver.find_element(
+            By.XPATH, f"//table/tbody/tr[1]/td[{column_index}]").text.strip()
+        logger.info(f"📥 Значення з колонки '{column_name}': '{cell}'")
         # === Якщо значення порожнє — не продовжуємо дії
         if cell == "":
-            print("⚠️ Значення з першого рядка порожнє — пропускаємо фільтрацію і скидання")
+            logger.warning(
+                f"⚠️ Значення з першого рядка порожнє — пропускаємо фільтрацію і скидання")
             return
 
         time.sleep(2)
@@ -42,12 +37,11 @@ class OrderFiltersPage(BasePage):
         ).click()
         time.sleep(2)
 
-
         # === КРОК 3: Вставляємо значення в поле
         input_field = self.driver.find_element(By.NAME, input_name)
         input_field.clear()
         input_field.send_keys(cell)
-        print(f"✏️ Вставлено в поле '{input_name}': {cell}")
+        logger.info(f"✏️ Вставлено значення '{cell}' у поле '{input_name}'")
 
         # === КРОК 4: Клік по кнопці Apply
         time.sleep(2)
@@ -58,17 +52,21 @@ class OrderFiltersPage(BasePage):
         time.sleep(5)
 
         # === КРОК 5: Перевіряємо, що всі значення однакові (м’яка перевірка)
-        all_cells = self.driver.find_elements(By.XPATH, f"//table/tbody/tr/td[{column_index}]")
+        all_cells = self.driver.find_elements(
+            By.XPATH, f"//table/tbody/tr/td[{column_index}]")
         errors = []
         for cell_element in all_cells:
             cell_text = cell_element.get_attribute("textContent").strip()
             if cell_text == "":
-                print("⚠️ Пропущено порожню комірку")
+                logger.warning("⚠️ Пропущено порожню комірку")
                 continue
             if cell_text != cell:
+                logger.debug(
+                    f"ℹ️ Знайдено інше значення: '{cell_text}' (м’яка перевірка)")
                 continue  # не додаємо у помилки — м’яка перевірка
 
-        print(f"✅ Усі непорожні значення в колонці '{column_name}' дорівнюють: '{cell}'")
+        logger.info(
+            f"✅ Усі непорожні значення в колонці '{column_name}' дорівнюють: '{cell}'")
 
         # === КРОК 6: Скидання фільтру
         time.sleep(1)
@@ -77,5 +75,3 @@ class OrderFiltersPage(BasePage):
             "/html/body/div[4]/main/div[2]/div/div/div[2]/div[1]/div[4]/div[2]/ul/li/button"
         ).click()
         time.sleep(1)
-
-
