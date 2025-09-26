@@ -9,7 +9,7 @@ class BankPageLocators(BasePage):
     MONO_SUBMIT = (By.CSS_SELECTOR, '#payWithCardButton > span > span > div')
     MONO_OK = (By.CSS_SELECTOR,
                '#main > div > div > div.main-layout--card--wrapper > div > div.card-content.card-content--footer.main-layout--form > div > button.main-layout--button.m-button-primary')
-    #    Continue =(By.CSS_SELECTOR, "#main > div > div > div.main-layout--card--wrapper
+    #   Continue =(By.CSS_SELECTOR, "#main > div > div > div.main-layout--card--wrapper
     #    > div > div.card-content.card-content--footer.main-layout--form > div")
     MONO_CONTINUE = (By.ID, "back_to_store_btn")
     MONO_CANCEL = (By.CSS_SELECTOR, 'button[data-button-action="tds_failed"]')
