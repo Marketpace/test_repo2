@@ -12,9 +12,9 @@ class HomePageLocators:
     SELLER_DASHBOARD_LINK = (By.XPATH, "//a[text()='Seller Dashboard']")
     ARROW = (By.CLASS_NAME, "customer-welcome")
     MYACCOUNT = (By.CSS_SELECTOR,
-"#html-body > div.page-wrapper > header > div.panel.wrapper > div > ul > li.customer-welcome.active > div > ul > li:nth-child(1)")
+                 "#html-body > div.page-wrapper > header > div.panel.wrapper > div > ul > li.customer-welcome.active > div > ul > li:nth-child(1)")
     SIGN_OUT = (By.CSS_SELECTOR,
-"# html-body > div.page-wrapper > header > div.panel.wrapper > div > ul > li.customer-welcome.active > div > ul > li.link.authorization-link > a")
+                "# html-body > div.page-wrapper > header > div.panel.wrapper > div > ul > li.customer-welcome.active > div > ul > li.link.authorization-link > a")
     # MY_ORDERS = (By.CSS_SELECTOR, "#block-collapsible-nav > ul > li:nth-child(2) > a")
 
     SEARCH = (By.XPATH, '//*[@id="search"]')
@@ -45,15 +45,15 @@ class HomePageLocators:
         "# maincontent > div.columns > div > div:nth-child(8) > div:nth-child(2) > div.ss-grid > div:nth-child(5) > a")
 
     LAPTOPS = (By.CSS_SELECTOR,
-            "# maincontent > div.columns > div > div:nth-child(8) > div:nth-child(5) > div.ss-grid > div:nth-child(1)")
+               "# maincontent > div.columns > div > div:nth-child(8) > div:nth-child(5) > div.ss-grid > div:nth-child(1)")
     DESKTOPS = (By.CSS_SELECTOR,
-            "# maincontent > div.columns > div > div:nth-child(8) > div:nth-child(5) > div.ss-grid > div:nth-child(2)")
+                "# maincontent > div.columns > div > div:nth-child(8) > div:nth-child(5) > div.ss-grid > div:nth-child(2)")
     MONITORS = (By.CSS_SELECTOR,
-            "# maincontent > div.columns > div > div:nth-child(8) > div:nth-child(5) > div.ss-grid > div:nth-child(3)")
+                "# maincontent > div.columns > div > div:nth-child(8) > div:nth-child(5) > div.ss-grid > div:nth-child(3)")
     CHAIRS = (By.CSS_SELECTOR,
-            "# maincontent > div.columns > div > div:nth-child(8) > div:nth-child(5) > div.ss-grid > div:nth-child(4)")
+              "# maincontent > div.columns > div > div:nth-child(8) > div:nth-child(5) > div.ss-grid > div:nth-child(4)")
     SWITCHES = (By.CSS_SELECTOR,
-            "# maincontent > div.columns > div > div:nth-child(8) > div:nth-child(5) > div.ss-grid > div:nth-child(5)")
+                "# maincontent > div.columns > div > div:nth-child(8) > div:nth-child(5) > div.ss-grid > div:nth-child(5)")
 
     RECENTLY_ADDED_FIRST = (
         By.CSS_SELECTOR, "#widget-slider > div > div > li:nth-child(14)")
